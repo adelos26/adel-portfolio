@@ -85,19 +85,19 @@
 
     <!-- Small things (not projects): a second strip under the projects, moving the other way (projects-strip.js).
          A click opens them big, one after another, like a story (small-things.js).
-         To change them: put the pictures in images/shorts (videos in videos/small) and write one line for each,
+         To change them: put the video in videos/shorts (or videos/small) and its first picture in images/shorts, and write one line for each,
          with its shape in --ratio (width / height). A video plays for its own length, a picture for a few seconds. -->
     <section class="small-strip" data-direction="reverse" aria-label="Small things">
       <div class="small-strip-track">
-        <button class="small-thing" type="button" style="--ratio: 1" data-cursor="grow" aria-label="Open: Dolls"><img src="images/shorts/dolls.jpg" alt="Dolls" loading="lazy"></button>
-        <button class="small-thing" type="button" style="--ratio: 506 / 900" data-cursor="grow" aria-label="Open: Horse"><img src="images/shorts/horse.jpg" alt="Horse" loading="lazy"></button>
-        <button class="small-thing" type="button" style="--ratio: 1" data-cursor="grow" aria-label="Open: Planet"><img src="images/shorts/planet.jpg" alt="Planet" loading="lazy"></button>
-        <button class="small-thing" type="button" style="--ratio: 16 / 9" data-cursor="grow" aria-label="Open: Five Seconds"><img src="images/shorts/five-seconds.jpg" alt="Five Seconds" loading="lazy"></button>
-        <button class="small-thing" type="button" style="--ratio: 506 / 900" data-cursor="grow" aria-label="Open: Shell"><img src="images/shorts/shell.jpg" alt="Shell" loading="lazy"></button>
+        <button class="small-thing" type="button" style="--ratio: 1" data-cursor="grow" aria-label="Open: Dolls"><video src="videos/shorts/dolls.mp4" poster="images/shorts/dolls.jpg" muted loop playsinline autoplay preload="metadata"></video></button>
+        <button class="small-thing" type="button" style="--ratio: 506 / 900" data-cursor="grow" aria-label="Open: Horse"><video src="videos/shorts/horse.mp4" poster="images/shorts/horse.jpg" muted loop playsinline autoplay preload="metadata"></video></button>
+        <button class="small-thing" type="button" style="--ratio: 1" data-cursor="grow" aria-label="Open: Planet"><video src="videos/shorts/planet.mp4" poster="images/shorts/planet.jpg" muted loop playsinline autoplay preload="metadata"></video></button>
+        <button class="small-thing" type="button" style="--ratio: 16 / 9" data-cursor="grow" aria-label="Open: Five Seconds"><video src="videos/shorts/five-seconds.mp4" poster="images/shorts/five-seconds.jpg" muted loop playsinline autoplay preload="metadata"></video></button>
+        <button class="small-thing" type="button" style="--ratio: 506 / 900" data-cursor="grow" aria-label="Open: Shell"><video src="videos/shorts/shell.mp4" poster="images/shorts/shell.jpg" muted loop playsinline autoplay preload="metadata"></video></button>
         <button class="small-thing" type="button" style="--ratio: 4 / 5" data-cursor="grow" aria-label="Open: Studio Amsterdam"><video src="videos/small/studio-amsterdam.mp4" poster="images/shorts/studio-amsterdam-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></button>
-        <button class="small-thing" type="button" style="--ratio: 1" data-cursor="grow" aria-label="Open: War"><img src="images/shorts/war.jpg" alt="War" loading="lazy"></button>
-        <button class="small-thing" type="button" style="--ratio: 562 / 1000" data-cursor="grow" aria-label="Open: Shana Tova"><img src="images/shorts/shana-tova.jpg" alt="Shana Tova" loading="lazy"></button>
-        <button class="small-thing" type="button" style="--ratio: 1080 / 1350" data-cursor="grow" aria-label="Open: Adel Fitoussi"><img src="images/shorts/adel-fitoussi.jpg" alt="Adel Fitoussi" loading="lazy"></button>
+        <button class="small-thing" type="button" style="--ratio: 1" data-cursor="grow" aria-label="Open: War"><video src="videos/shorts/war.mp4" poster="images/shorts/war.jpg" muted loop playsinline autoplay preload="metadata"></video></button>
+        <button class="small-thing" type="button" style="--ratio: 562 / 1000" data-cursor="grow" aria-label="Open: Shana Tova"><video src="videos/shorts/shana-tova.mp4" poster="images/shorts/shana-tova.jpg" muted loop playsinline autoplay preload="metadata"></video></button>
+        <button class="small-thing" type="button" style="--ratio: 1080 / 1350" data-cursor="grow" aria-label="Open: Adel Fitoussi"><video src="videos/shorts/adel-fitoussi.mp4" poster="images/shorts/adel-fitoussi.jpg" muted loop playsinline autoplay preload="metadata"></video></button>
       </div>
     </section>
 
