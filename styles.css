@@ -2765,7 +2765,25 @@ html {
   animation-delay: 0.7s;
 }
 
-.is-loading .shorts { animation-play-state: paused; }
+/* Behind the strip's two ends: black, so the ends fade into black, not into the red creature.
+   It has the strip's place and size; only its two ends show (the middle is see-through). */
+.shorts-edges {
+  position: absolute;
+  z-index: 1; /* in front of the red creature, under the strip (it comes before it in the page) */
+  left: var(--showreel-left);
+  top: var(--showreel-top);
+  width: var(--showreel-width);
+  height: var(--showreel-height);
+  background: var(--color-background);
+  -webkit-mask-image: linear-gradient(90deg, black var(--shorts-fade), transparent var(--shorts-fade), transparent calc(100% - var(--shorts-fade)), black calc(100% - var(--shorts-fade)));
+          mask-image: linear-gradient(90deg, black var(--shorts-fade), transparent var(--shorts-fade), transparent calc(100% - var(--shorts-fade)), black calc(100% - var(--shorts-fade)));
+  pointer-events: none;
+  animation: rise-in var(--speed-reveal) var(--ease-main) backwards;
+  animation-delay: 0.7s;
+}
+
+.is-loading .shorts,
+.is-loading .shorts-edges { animation-play-state: paused; }
 
 .shorts::-webkit-scrollbar { display: none; }
 
@@ -2949,7 +2967,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shorts { animation: none; }
+  .shorts, .shorts-edges { animation: none; }
   .shorts-track { animation: none; }
   .shorts { overflow-x: auto; } /* without movement, the strip can be scrolled sideways */
   .story-frame { transition: none; scale: 1; }
