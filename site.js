@@ -1,6 +1,7 @@
 // Shared by every page:
 // 1. The loading screen on the first page of a visit: a phrase in a color, like the page changes.
 // 2. The custom cursor: a small dot that grows on buttons and becomes a word on films and works.
+// 3. The "Hi I'm Adel" box opens wide enough for its words on every screen.
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -191,3 +192,26 @@ function moveCursor(now) {
 }
 
 if (!reduceMotion) requestAnimationFrame(moveCursor);
+
+// ----- 3. The "Hi I'm Adel" box: never cuts its last letter -----
+// The box opens to " I'm Adel" with a width set in styles.css, but the letters can be a little wider
+// on some phones (a different stand-in font). So the real width of " I'm Adel" is measured here, and the box
+// opens at least that wide. Measured again when the fonts arrive and when the screen changes size.
+function fitLogo() {
+  document.querySelectorAll(".nav-logo").forEach(function (logo) {
+    const more = logo.querySelector(".nav-logo-more");
+    if (!more) return;
+    // How wide " I'm Adel" really is, and "Hi" before it (styles.css opens to the larger of these and Figma's size)
+    const moreWidth = Math.ceil(more.scrollWidth) + 2;
+    let hiWidth = 0;
+    logo.querySelectorAll(".logo-letter").forEach(function (letter) {
+      if (!more.contains(letter)) hiWidth += letter.getBoundingClientRect().width;
+    });
+    const sideRoom = 12; // a little space on each side of the words, in pixels
+    logo.style.setProperty("--logo-more-fit", moreWidth + "px");
+    logo.style.setProperty("--logo-fit-width", Math.ceil(hiWidth + moreWidth + sideRoom * 2) + "px");
+  });
+}
+fitLogo();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLogo);
+window.addEventListener("resize", fitLogo);

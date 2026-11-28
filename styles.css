@@ -787,14 +787,15 @@ body {
 .nav-logo:hover,
 .nav-logo:focus-visible,
 .nav-logo.is-open {
-  width: var(--logo-open-width);
+  /* Figma's size, or wider if the words need it on this device (site.js measures them: --logo-fit-width) */
+  width: max(var(--logo-open-width), var(--logo-fit-width, 0px));
 }
 
 /* .is-open: the box was clicked or tapped, so it stays open until the next page (nav-buttons.js) */
 .nav-logo:hover .nav-logo-more,
 .nav-logo:focus-visible .nav-logo-more,
 .nav-logo.is-open .nav-logo-more {
-  max-width: var(--logo-more-width);
+  max-width: max(var(--logo-more-width), var(--logo-more-fit, 0px));
 }
 
 /* Menu items: rise one after another when the page opens */
