@@ -15,8 +15,8 @@ function makeLetters(word, className) {
 // ----- The phrases and colors of the loading screen and the page changes (nav-buttons.js uses them too) -----
 // The phrases (Adel's)
 const TRANSITION_PHRASES = [
-  "Just a sec.", "Hold on.", "Don't go yet.", "Wait for it.", "Almost there.",
-  "Worth the wait.", "The best part is next.", "Stay curious.", "Just a little longer.", "Something is coming."
+  "Just a sec...", "Hold on...", "Don't go yet...", "Wait for it...", "Almost there...",
+  "Worth the wait...", "The best part is next...", "Stay curious...", "Just a little longer...", "Something is coming..."
 ];
 // The colors, each with the phrase color that reads on it (black, or cream on the blue)
 const TRANSITION_COLORS = [

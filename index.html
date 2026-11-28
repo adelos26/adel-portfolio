@@ -74,8 +74,6 @@
     <!-- The main projects on a moving strip (on phone and tablet: between the sentence and the character).
          It moves by itself, and it can also be scrolled sideways: by dragging, swiping, or a trackpad (projects-strip.js).
          Clicking a project opens its page. --ratio is the video's shape: width / height. -->
-    <!-- Black at both ends of the strip, so its ends fade into black, not into what is behind it -->
-    <div class="shorts-edges" aria-hidden="true"></div>
     <section class="shorts" aria-label="Projects">
       <div class="shorts-track">
         <a class="short" href="op-doc.html" data-page-link style="--ratio: 16 / 9" data-cursor-label="Go To" aria-label="I Am a Tall Woman"><video src="videos/opdoc-preview.mp4" poster="images/projects/opdoc-preview-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></a>
@@ -85,15 +83,48 @@
       </div>
     </section>
 
+    <!-- Small things (not projects): a second strip under the projects, moving the other way (projects-strip.js).
+         A click opens them big, one after another, like a story (small-things.js).
+         To change them: put the pictures in images/shorts (videos in videos/small) and write one line for each,
+         with its shape in --ratio (width / height). A video plays for its own length, a picture for a few seconds. -->
+    <section class="small-strip" data-direction="reverse" aria-label="Small things">
+      <div class="small-strip-track">
+        <button class="small-thing" type="button" style="--ratio: 1" data-cursor="grow" aria-label="Open: Dolls"><img src="images/shorts/dolls.jpg" alt="Dolls" loading="lazy"></button>
+        <button class="small-thing" type="button" style="--ratio: 506 / 900" data-cursor="grow" aria-label="Open: Horse"><img src="images/shorts/horse.jpg" alt="Horse" loading="lazy"></button>
+        <button class="small-thing" type="button" style="--ratio: 1" data-cursor="grow" aria-label="Open: Planet"><img src="images/shorts/planet.jpg" alt="Planet" loading="lazy"></button>
+        <button class="small-thing" type="button" style="--ratio: 16 / 9" data-cursor="grow" aria-label="Open: Five Seconds"><img src="images/shorts/five-seconds.jpg" alt="Five Seconds" loading="lazy"></button>
+        <button class="small-thing" type="button" style="--ratio: 506 / 900" data-cursor="grow" aria-label="Open: Shell"><img src="images/shorts/shell.jpg" alt="Shell" loading="lazy"></button>
+        <button class="small-thing" type="button" style="--ratio: 4 / 5" data-cursor="grow" aria-label="Open: Studio Amsterdam"><video src="videos/small/studio-amsterdam.mp4" poster="images/shorts/studio-amsterdam-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></button>
+        <button class="small-thing" type="button" style="--ratio: 1" data-cursor="grow" aria-label="Open: War"><img src="images/shorts/war.jpg" alt="War" loading="lazy"></button>
+        <button class="small-thing" type="button" style="--ratio: 562 / 1000" data-cursor="grow" aria-label="Open: Shana Tova"><img src="images/shorts/shana-tova.jpg" alt="Shana Tova" loading="lazy"></button>
+        <button class="small-thing" type="button" style="--ratio: 1080 / 1350" data-cursor="grow" aria-label="Open: Adel Fitoussi"><img src="images/shorts/adel-fitoussi.jpg" alt="Adel Fitoussi" loading="lazy"></button>
+      </div>
+    </section>
+
     <!-- The red character. character.js draws the eyes and makes them move. -->
     <div class="character" aria-hidden="true"><div class="eye-pair"></div></div>
   </main>
+
+  <!-- The small things, open big like a story (small-things.js): bars on top show where you are,
+       the left and right halves go back and forward, × or Esc close it -->
+  <div class="story-viewer" role="dialog" aria-modal="true" aria-label="Small things" inert>
+    <div class="story-frame">
+      <div class="story-bars" aria-hidden="true"></div>
+      <video class="story-video" playsinline></video>
+      <img class="story-image" alt="" hidden>
+      <button class="story-tap is-back" type="button" aria-label="Back"></button>
+      <button class="story-tap is-next" type="button" aria-label="Next"></button>
+      <button class="story-close" type="button" aria-label="Close">×</button>
+    </div>
+  </div>
 
   <!-- The custom cursor (computer only) -->
   <div class="site-cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 
   <!-- The strip of projects: it moves by itself and can be scrolled (before site.js and nav-buttons.js, so its copies get the cursor word and the page change) -->
   <script src="projects-strip.js"></script>
+  <!-- Clicking a small thing opens it big, like a story -->
+  <script src="small-things.js"></script>
   <!-- Loading screen and cursor -->
   <script src="site.js"></script>
   <!-- Menu buttons and the page transition -->

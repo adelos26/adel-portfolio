@@ -1,6 +1,6 @@
 // The Hi page: Adel's drawing comes alive.
-// 1. The timeline: the playhead runs slowly from 00s to 20s and back, again and again.
-//    On the first run each thing pops in as the playhead passes it; after that, each thing gives a little hop.
+// 1. The timeline: the playhead runs slowly from 00s to 20s and back, again and again,
+//    and each thing gives a little hop as the playhead passes it. Everything is on the page from the start.
 // 2. Pointing at a thing makes it hop.
 // 3. The portrait: its eyes follow the mouse (sideways only), and on the round picture itself
 //    the real photo opens in a circle from the mouse (a tap on a phone).
@@ -29,11 +29,7 @@ function placePlayhead(x) {
 }
 
 function playTimeline() {
-  if (hiReduceMotion) {
-    hiPieces.forEach(function (piece) { piece.classList.add("is-in"); });
-    return;
-  }
-  let isFirstRun = true;
+  if (hiReduceMotion) return;
   let isForward = true;
   let runStart = performance.now();
   let lastX = PLAYHEAD_START;
@@ -52,13 +48,9 @@ function playTimeline() {
     hiPieces.forEach(function (piece) {
       const middle = Number(piece.dataset.cx);
       if (middle < low || middle > high) return;
-      if (isFirstRun) {
-        piece.classList.add("is-in");
-      } else {
-        piece.classList.remove("is-key");
-        void piece.offsetWidth; // starts the hop again
-        piece.classList.add("is-key");
-      }
+      piece.classList.remove("is-key");
+      void piece.offsetWidth; // starts the hop again
+      piece.classList.add("is-key");
     });
     lastX = x;
 
@@ -68,8 +60,6 @@ function playTimeline() {
     }
     // At the end of a run: rest a moment, then turn around
     setTimeout(function () {
-      if (isFirstRun) hiPieces.forEach(function (piece) { piece.classList.add("is-in"); });
-      isFirstRun = false;
       isForward = !isForward;
       runStart = performance.now();
       requestAnimationFrame(frame);
@@ -78,22 +68,7 @@ function playTimeline() {
   requestAnimationFrame(frame);
 }
 
-// The timeline starts once the loading screen and the page change are gone
-function pageIsReady() {
-  const classes = document.documentElement.classList;
-  return !classes.contains("is-loading") && !classes.contains("is-arriving") && !classes.contains("is-transitioning");
-}
-
-if (pageIsReady()) {
-  playTimeline();
-} else {
-  const readyWatcher = new MutationObserver(function () {
-    if (!pageIsReady()) return;
-    readyWatcher.disconnect();
-    playTimeline();
-  });
-  readyWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-}
+playTimeline();
 
 // ----- 2. Pointing at a thing makes it hop -----
 hiPieces.forEach(function (piece) {

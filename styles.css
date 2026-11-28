@@ -395,14 +395,15 @@
   --showreel-top: calc(408 * var(--home-unit)); /* Figma (28.11): closer to the sentence */
   --showreel-width: calc(1292 * var(--home-unit));
   --showreel-height: calc(234 * var(--home-unit)); /* smaller shorts (was 368) */
+  /* The second strip, of small things: right under the projects, a little lower, moving the other way */
+  --small-strip-gap: calc(40 * var(--home-unit));
+  --small-strip-top: calc(var(--showreel-top) + var(--showreel-height) + var(--small-strip-gap));
+  --small-strip-height: calc(220 * var(--home-unit));
   --showreel-border: 2px;
   --size-showreel: calc(36 * var(--home-unit));
   /* The moving strip of shorts in that place */
   --shorts-gap: calc(16 * var(--home-unit)); /* Figma (28.11) (was 24) */
   --shorts-corner: calc(20 * var(--home-unit));
-  --shorts-fade: 6%;         /* how much of each end fades out */
-  --shorts-fade-length: calc(var(--showreel-width) * 0.06); /* the same 6%, as a length */
-  --shorts-edge-glow: calc(70 * var(--home-unit)); /* past each end, the black softens into what is behind */
   --strip-speed: 40;         /* how fast the strip moves by itself, in frame pixels per second */
   --strip-resume: 2.5s;      /* after someone scrolls it, it waits this long before moving again */
   --shorts-dim: 0.45;        /* the other shorts, while one is hovered */
@@ -417,6 +418,7 @@
   --story-bar-height: 3px;
   --story-bar-gap: 4px;
   --story-close-size: 32px;
+  --story-picture-time: 5s; /* how long a picture (not a video) stays in the story, before the next one */
 
   /* The character comes in from the edge where it is cut (desktop: top right) */
   --character-enter-from: translate(45%, -45%);
@@ -2443,7 +2445,7 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --button-round-corner: calc(24 * var(--home-unit));
 
     /* The page is longer by the strip of shorts and its gap (was 1112) */
-    --home-height: calc(1536 * var(--home-unit)); /* one more line of the sentence (was 1467) */
+    --home-height: calc(1760 * var(--home-unit)); /* the second strip of small things (was 1536) */
     --size-statement: calc(72 * var(--home-unit));
     --statement-line-height: calc(69.12 * var(--home-unit));
     --size-home-statement: calc(42 * var(--home-unit));
@@ -2454,13 +2456,15 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --statement-height: calc(121 * var(--home-unit)); /* three lines, 3 × 40.32 */
 
     --character-left: calc(-81 * var(--home-unit));
-    --character-top: calc(548 * var(--home-unit)); /* Figma (28.11): right under the strip of projects */
+    --character-top: calc(772 * var(--home-unit)); /* right under the strip of small things (was 548, under the projects) */
     --character-size: calc(1003 * var(--home-unit));
     /* The strip of shorts: between the sentence and the character, the whole width of the screen */
     --showreel-left: 0px;
     --showreel-top: calc(307 * var(--home-unit)); /* Figma (28.11) */
     --showreel-width: calc(834 * var(--home-unit));
     --showreel-height: calc(261 * var(--home-unit)); /* smaller shorts (was 340) */
+    --small-strip-gap: calc(24 * var(--home-unit));
+    --small-strip-height: calc(200 * var(--home-unit));
     --shorts-gap: calc(19 * var(--home-unit));
     --eyes-left: 26%;
     --eyes-top: 20.7%;
@@ -2568,7 +2572,7 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --button-round-corner: calc(22 * var(--home-unit));
 
     /* The page is longer by the strip of shorts and its gap (was 844) */
-    --home-height: calc(1100 * var(--home-unit)); /* one more line of the sentence (was 1056) */
+    --home-height: calc(1316 * var(--home-unit)); /* the second strip of small things (was 1100) */
     --size-statement: calc(56 * var(--home-unit));
     --size-home-statement: calc(34 * var(--home-unit)); /* the home sentence wraps by itself here; small enough to end above the shorts */
     --home-statement-line-height: calc(32.64 * var(--home-unit));
@@ -2579,13 +2583,15 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --statement-height: auto;
 
     --character-left: calc(-45 * var(--home-unit));
-    --character-top: calc(528 * var(--home-unit)); /* Figma (28.11): right under the strip of projects */
+    --character-top: calc(744 * var(--home-unit)); /* right under the strip of small things (was 528, under the projects) */
     --character-size: calc(509 * var(--home-unit));
     /* The strip of shorts: between the sentence and the character, the whole width of the screen */
     --showreel-left: 0px;
     --showreel-top: calc(297 * var(--home-unit)); /* Figma (28.11) */
     --showreel-width: calc(390 * var(--home-unit));
     --showreel-height: calc(260 * var(--home-unit));
+    --small-strip-gap: calc(16 * var(--home-unit));
+    --small-strip-height: calc(200 * var(--home-unit));
     --eyes-left: 23.2%;
     --eyes-top: 16.1%;
 
@@ -2787,9 +2793,9 @@ html {
 .shorts {
   position: absolute;
   z-index: 1; /* in front of the red creature */
-  left: var(--showreel-left);
+  left: 0; /* edge to edge: it runs the whole width of the screen, so its ends are the screen's sides (no fade) */
   top: var(--showreel-top);
-  width: var(--showreel-width);
+  width: 100%;
   height: var(--showreel-height);
   /* It can be scrolled sideways (projects-strip.js also moves it by itself); no scrollbar shows */
   overflow-x: auto;
@@ -2798,34 +2804,11 @@ html {
   overscroll-behavior-x: contain;
   user-select: none;
   -webkit-user-select: none;
-  /* The strip fades out at both ends */
-  -webkit-mask-image: linear-gradient(90deg, transparent, black var(--shorts-fade), black calc(100% - var(--shorts-fade)), transparent);
-          mask-image: linear-gradient(90deg, transparent, black var(--shorts-fade), black calc(100% - var(--shorts-fade)), transparent);
   animation: rise-in var(--speed-reveal) var(--ease-main) backwards;
   animation-delay: 0.7s;
 }
 
-/* Behind the strip's two ends: black, so the ends fade into black, not into the red creature.
-   It has the strip's place and size; only its two ends show (the middle is see-through). */
-.shorts-edges {
-  position: absolute;
-  z-index: 1; /* in front of the red creature, under the strip (it comes before it in the page) */
-  left: calc(var(--showreel-left) - var(--shorts-edge-glow));
-  top: var(--showreel-top);
-  width: calc(var(--showreel-width) + var(--shorts-edge-glow) * 2);
-  height: var(--showreel-height);
-  background: var(--color-background);
-  /* see-through far out → black at the strip's end and along its fade → see-through in the middle (and the same on the other side) */
-  --edge-in: calc(var(--shorts-edge-glow) + var(--shorts-fade-length));
-  -webkit-mask-image: linear-gradient(90deg, transparent, black var(--shorts-edge-glow), black var(--edge-in), transparent var(--edge-in), transparent calc(100% - var(--edge-in)), black calc(100% - var(--edge-in)), black calc(100% - var(--shorts-edge-glow)), transparent);
-          mask-image: linear-gradient(90deg, transparent, black var(--shorts-edge-glow), black var(--edge-in), transparent var(--edge-in), transparent calc(100% - var(--edge-in)), black calc(100% - var(--edge-in)), black calc(100% - var(--shorts-edge-glow)), transparent);
-  pointer-events: none;
-  animation: rise-in var(--speed-reveal) var(--ease-main) backwards;
-  animation-delay: 0.7s;
-}
-
-.is-loading .shorts,
-.is-loading .shorts-edges { animation-play-state: paused; }
+.is-loading .shorts { animation-play-state: paused; }
 
 .shorts::-webkit-scrollbar { display: none; }
 
@@ -3009,7 +2992,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shorts, .shorts-edges { animation: none; }
+  .shorts { animation: none; }
   .shorts-track { animation: none; }
   .shorts { overflow-x: auto; } /* without movement, the strip can be scrolled sideways */
   .story-frame { transition: none; scale: 1; }
@@ -3754,19 +3737,7 @@ html.is-arriving::before {
 .hi-stage a.label:focus-visible { outline: none; }
 .hi-stage a.label:focus-visible .label-block { outline: 2px solid var(--color-cream); outline-offset: 4px; }
 
-/* Each thing waits small and hidden until the playhead passes it the first time (hi-page.js adds is-in),
-   then pops in with a little bounce */
-.hi-stage .piece .move {
-  scale: 0;
-  opacity: 0;
-}
-.hi-stage .piece.is-in .move {
-  scale: 1;
-  opacity: 1;
-  transition: scale var(--speed-playful) var(--ease-playful), opacity var(--speed-small) var(--ease-main);
-}
-
-/* After that, each thing gives a little hop as the playhead passes it, like a keyframe */
+/* Everything is there from the start. As the playhead passes a thing, it gives a little hop, like a keyframe */
 .hi-stage .piece.is-key .move { animation: hi-keyframe-hop var(--speed-letter-hop) var(--ease-letter-wave); }
 @keyframes hi-keyframe-hop {
   0%, 100% { translate: 0 0; }
@@ -3908,7 +3879,6 @@ html.is-arriving::before {
 
 /* Without animations: everything is in its place at once, and nothing moves */
 @media (prefers-reduced-motion: reduce) {
-  .hi-stage .piece .move { scale: 1; opacity: 1; transition: none; }
   .hi-stage .piece.is-key .move,
   .hi-stage .hop.is-hopping,
   .portrait-drawing .sparkle,
@@ -3917,4 +3887,89 @@ html.is-arriving::before {
   .hi-stage .photo,
   .portrait-drawing .hi-pupil,
   .hi-text .spark { transition: none; }
+}
+
+/* =========================================
+   Home page: the second strip, of small things (not projects).
+   It moves the other way from the projects (projects-strip.js), and a click opens it big, like a story (small-things.js).
+   ========================================= */
+.small-strip {
+  position: absolute;
+  z-index: 1; /* in front of the red creature */
+  left: 0;
+  top: var(--small-strip-top);
+  width: 100%;
+  height: var(--small-strip-height);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: rise-in var(--speed-reveal) var(--ease-main) backwards;
+  animation-delay: 0.85s; /* just after the projects */
+}
+.small-strip::-webkit-scrollbar { display: none; }
+.is-loading .small-strip { animation-play-state: paused; }
+
+.small-strip-track {
+  display: flex;
+  gap: var(--shorts-gap);
+  width: max-content;
+  height: 100%;
+}
+
+.small-thing {
+  display: block;
+  height: 100%;
+  aspect-ratio: var(--ratio);
+  padding: 0;
+  border: 0;
+  border-radius: var(--shorts-corner);
+  overflow: hidden;
+  background-color: var(--color-scrollbar);
+  cursor: zoom-in;
+  transition: opacity var(--speed-small) var(--ease-main), scale var(--speed-small) var(--ease-main);
+}
+.small-thing img,
+.small-thing video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+/* Like the projects: the others dim a little while one is pointed at */
+.small-strip:hover .small-thing,
+.small-strip:focus-within .small-thing {
+  opacity: var(--shorts-dim);
+  scale: var(--shorts-dim-scale);
+}
+.small-strip .small-thing:hover,
+.small-strip .small-thing:focus-visible {
+  opacity: 1;
+  scale: 1;
+}
+.small-thing:focus-visible { outline: 2px solid var(--color-cream); outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .small-strip { cursor: grab; }
+  .small-strip.is-dragging { cursor: grabbing; }
+  .small-strip.is-dragging .small-thing { pointer-events: none; } /* a drag never enlarges a picture */
+}
+
+/* In the story (the viewer's styles are above, "A short, open full screen, like a story"), a picture fills the frame like a video */
+.story-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.story-image[hidden],
+.story-video[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .small-strip { animation: none; }
+  .small-thing { transition: none; }
 }

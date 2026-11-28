@@ -1,15 +1,17 @@
-// The strip of projects on the home page.
-// - It moves slowly by itself (--strip-speed in styles.css) and stops while the mouse is on it.
+// The moving strips on the home page: the projects, and under them the small things.
+// - Each moves slowly by itself (--strip-speed in styles.css) and stops while the mouse is on it.
+//   The projects move to the left; the small things (data-direction="reverse") move to the right.
 // - It can also be scrolled sideways: a finger swipes it, a trackpad scrolls it, and a mouse can drag it.
 //   After someone scrolls it, it waits a moment (--strip-resume) and then moves by itself again.
 // - The projects are written three times in a row, so it can go on forever in both directions:
 //   when it reaches the end of a copy, it jumps back by exactly one copy, which can't be seen.
-// - Clicking a project opens its page (a drag never does).
+// - Clicking a project opens its page, and clicking a small thing enlarges it (a drag never does either).
 
-const projectsStrip = document.querySelector(".shorts");
+document.querySelectorAll(".shorts, .small-strip").forEach(setUpStrip);
 
-if (projectsStrip) {
-  const stripTrack = projectsStrip.querySelector(".shorts-track");
+function setUpStrip(projectsStrip) {
+  const stripTrack = projectsStrip.firstElementChild;
+  const direction = projectsStrip.dataset.direction === "reverse" ? -1 : 1;
   const stripReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const stripStyles = getComputedStyle(document.documentElement);
   const STRIP_SPEED = parseFloat(stripStyles.getPropertyValue("--strip-speed"));        // frame pixels per second
@@ -63,7 +65,7 @@ if (projectsStrip) {
     lastFrame = now;
     const resting = isHovered || isDragging || now - lastTouched < STRIP_RESUME;
     if (!stripReduceMotion && !resting) {
-      position += STRIP_SPEED * frameUnit() * seconds;
+      position += STRIP_SPEED * frameUnit() * seconds * direction;
       wrap();
     }
     requestAnimationFrame(move);
