@@ -2745,6 +2745,7 @@ html {
    ========================================= */
 .shorts {
   position: absolute;
+  z-index: 1; /* in front of the red creature */
   left: var(--showreel-left);
   top: var(--showreel-top);
   width: var(--showreel-width);
