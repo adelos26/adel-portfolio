@@ -330,6 +330,8 @@
   --hi-stage-top: calc(150 * var(--home-unit));    /* Figma: its top, under the menu */
   --hi-stage-width: calc(1292 * var(--home-unit)); /* Figma: the page width minus both sides */
   --hi-stage-bottom: calc(100 * var(--home-unit)); /* room under the text */
+  --hi-fit-bottom: calc(40 * var(--home-unit));     /* computer: room under the text, when the drawing fits the screen */
+  --hi-smallest-width: calc(760 * var(--home-unit)); /* on a very short screen it doesn't get smaller than this (then it scrolls) */
   --hi-label-size: 59;     /* the labels' words, in drawing pixels */
   --hi-tick-size: 59;      /* 00s ... 20s */
   --hi-text-size: 55;      /* the text under the timeline (Figma: Ratzif22 Bold 55, small caps) */
@@ -3659,8 +3661,9 @@ html.is-arriving::before {
    hi-page.js moves it (the timeline, the eyes, the photo, the letters and the stars).
    ========================================= */
 .hi-main {
-  padding: var(--hi-stage-top) 0 var(--hi-stage-bottom) var(--hi-stage-left);
+  padding: var(--hi-stage-top) var(--hi-stage-left) var(--hi-stage-bottom);
 }
+
 
 .hi-stage {
   position: relative;
@@ -3866,6 +3869,19 @@ html.is-arriving::before {
 .hi-text .ch.is-lit {
   color: var(--letter-color);
   animation: letter-hop var(--speed-letter-hop) var(--ease-letter-wave);
+}
+
+/* Computer: the whole drawing fits on one screen, without scrolling.
+   It is as wide as Figma says, unless the screen is too short for that: then it gets smaller (and stays in the middle). */
+@media (min-width: 901px) {
+  .hi-main { --hi-stage-bottom: var(--hi-fit-bottom); }
+  .hi-stage {
+    width: min(
+      var(--hi-stage-width),
+      max(calc((100dvh - var(--hi-stage-top) - var(--hi-fit-bottom)) * 2434 / 1735), var(--hi-smallest-width))
+    );
+    margin-inline: auto;
+  }
 }
 
 /* Phone (Figma "hi (new) - phone"): the drawing stays the same, and the text moves under it
