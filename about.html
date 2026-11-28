@@ -56,49 +56,105 @@
     </nav>
   </header>
 
-  <main class="about-main">
-    <!-- --x, --y (and --w, --h, --r for size and turn) are in Figma pixels: desktop, tablet and phone -->
-    <h1 class="about-title placed" style="--x-desktop: 91; --y-desktop: 170; --x-tablet: 40; --y-tablet: 140; --x-phone: 20; --y-phone: 100">
-      <span class="statement-mask"><span class="statement-line" style="--order: 0">Hi I’m Adel</span></span>
-    </h1>
+  <main class="hi-main">
+    <h1 class="visually-hidden">Hi I’m Adel</h1>
 
-    <!-- About me: a few short paragraphs, spaced like the text on the project pages -->
-    <div class="about-bio placed" style="--x-desktop: 91; --y-desktop: 282; --w-desktop: 780; --x-tablet: 40; --y-tablet: 720; --w-tablet: 754; --x-phone: 20; --y-phone: 480; --w-phone: 350">
-      <p>I design motion, tell stories, think creatively, and love cats (not necessarily in that order).</p>
-      <p>At Facetune by Lightricks, I create motion and creative content. At Bezalel, I’m in my final stretch of Visual Communication (Class of 2027).</p>
-      <p>My tools: After Effects, Cinema 4D, 2D/3D animation, character design, and art direction.</p>
+    <!-- Adel's drawing (Figma 226:339, and the frames "hi (new)" for desktop, tablet and phone).
+         Everything is placed in the drawing's own pixels (2434 wide): --x, --y, --w, --h,
+         or --cx, --cy for the middle of a label. The page scales the whole drawing to the screen.
+         hi-page.js moves it: the playhead runs back and forth and each thing pops in (then hops) as it passes. -->
+    <div class="hi-stage">
+<div class="timeline-bar" style="--x:0;--y:1341;--w:2435;--h:100"><img src="images/hi/timeline.svg" alt=""></div>
+    <span class="tick" style="--cx:63.5"><span>00s</span></span>
+    <span class="tick" style="--cx:258"><span>02s</span></span>
+    <span class="tick" style="--cx:477"><span>04s</span></span>
+    <span class="tick" style="--cx:697"><span>06s</span></span>
+    <span class="tick" style="--cx:917"><span>08s</span></span>
+    <span class="tick" style="--cx:1131.5"><span>10s</span></span>
+    <span class="tick" style="--cx:1350.5"><span>12s</span></span>
+    <span class="tick" style="--cx:1568.5"><span>14s</span></span>
+    <span class="tick" style="--cx:1787"><span>16s</span></span>
+    <span class="tick" style="--cx:2006"><span>18s</span></span>
+    <span class="tick" style="--cx:2224"><span>20s</span></span>
+    <div class="playhead" style="--x:126.8;--y:1200.7;--w:59.0;--h:239.0"><img src="images/hi/playhead.svg" alt=""></div>
+    <p class="hi-text" aria-label="Hi! I'm Adel, motion designer, story teller, creative thinker and cat lover. My work is bold and colorful, full of characters, details, and a little playful chaos. I love moving things, excited by keyframes and endlessly curious about learning new things!"><span class="hi-text-line"><span class="phrase">hi! Im adel</span><span class="spark" style="--c:var(--color-hi-yellow)" aria-hidden="true"></span><span class="phrase">motion designer</span><span class="spark" style="--c:var(--color-hi-pink)" aria-hidden="true"></span><span class="phrase">story teller</span><span class="spark" style="--c:var(--color-hi-orange)" aria-hidden="true"></span><span class="phrase">creative thinker</span><span class="spark" style="--c:var(--color-hi-blue)" aria-hidden="true"></span><span class="phrase">and cat lover</span></span><span class="hi-text-line"><span class="spark" style="--c:var(--color-hi-pink)" aria-hidden="true"></span><span class="phrase">My work is bold and colorful</span> <span class="phrase">full of characters, details,</span> <span class="phrase">and a little playful chaos</span><span class="spark" style="--c:var(--color-hi-red)" aria-hidden="true"></span></span><span class="hi-text-line"><span class="phrase">i love move things</span><span class="spark" style="--c:var(--color-hi-orange)" aria-hidden="true"></span><span class="phrase">excited by keyframes</span><span class="spark" style="--c:var(--color-hi-blue)" aria-hidden="true"></span><span class="phrase">and endlessly curious about learning new things!</span></span></p>
+    <div class="piece portrait" data-cx="1152.6" style="--x:777.1;--y:457.1;--w:751.0;--h:751.0"><div class="move"><svg class="portrait-drawing" role="img" aria-label="An illustration of Adel" width="751" height="751" viewBox="0 0 751 751" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="hi - desktop - sketch (photo in the middle, things around it)" clip-path="url(#clip0_0_1)">
+
+<g id="Layer_1">
+<g id="Group">
+<g id="Group_2">
+<path id="Vector" d="M375.5 751C582.883 751 751 582.883 751 375.5C751 168.117 582.883 0 375.5 0C168.117 0 0 168.117 0 375.5C0 582.883 168.117 751 375.5 751Z" fill="#F7CC45"/>
+<g id="Clip path group">
+<mask id="mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="751" height="751">
+<g id="clippath">
+<path id="Vector_2" d="M375.5 751C582.883 751 751 582.883 751 375.5C751 168.117 582.883 0 375.5 0C168.117 0 0 168.117 0 375.5C0 582.883 168.117 751 375.5 751Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_1)">
+<g id="Group_3">
+<g id="Group_4">
+<g id="Group_5">
+<g id="Group_6">
+<path id="Vector_3" d="M703.68 583.22C704.08 557.54 706.15 518.63 686.64 502.22C675.54 493.1 659.41 491.68 646.74 485.91C635.67 480.6 630.12 468.52 631.08 456.32C631.42 445.66 636.91 436.58 639.31 426.4C646.1 402.06 627.97 383.89 620.5 362.78C592.06 288.33 572.95 88.5704 487.56 53.7004C471.45 46.8504 454.45 46.1404 437.28 49.7404C430.18 51.2704 423.13 52.8604 415.77 52.7704C406.59 52.8504 396.68 50.0104 387.68 47.0204C318.1 22.0004 275.05 72.6404 240.62 123.29C226.6 143.75 210.93 167.78 197.85 189.13C175.42 224.61 165.05 266.02 167.98 308.59C168.47 316.87 169.08 325.07 168.71 333.44C167.53 355.02 160.53 377.91 144.21 392.79C130.9 404.55 111.67 411.69 98.9196 425.28C72.9696 451.51 79.9996 483.54 98.5496 511.73C109.6 530.48 89.3496 534.83 81.7496 552.7C68.9496 574.88 93.3896 620.31 68.9796 624.23C38.3396 629.15 -17.6304 657.39 -14.1304 689.62C-13.0504 699.67 57.9296 737.78 73.0196 734.84C123.08 728.31 364.61 687.64 433.94 681.55C496.7 685.34 560.27 689.9 622.74 680.13C650.32 676.59 747.11 694.98 771.98 683.4C800.03 670.34 802.92 617.62 703.64 583.46L703.66 583.22H703.68Z" fill="black"/>
+<path id="Vector_4" d="M489.72 406.051L480.49 599.691L684.949 619.261C684.949 619.261 465.48 931.001 225.18 858.291C-15.1205 785.581 99.0195 655.131 99.0195 655.131L279.24 596.431L306.27 430.111L489.71 406.061L489.72 406.051Z" fill="#EF92D3"/>
+<path id="Vector_5" d="M537.45 640.39C537.45 640.39 424.8 780.14 229.51 647.65C34.22 515.16 -69.29 892.67 -69.29 892.67L640.42 910.82L656.75 684.19L537.45 640.39Z" fill="white"/>
+<path id="Vector_6" d="M307.99 436.92C311.95 469.57 293.98 485.75 299.36 511.14C304.74 536.53 309.65 565.97 293.13 585.99C284.2 596.82 269.86 603.4 264.49 616.37C258.78 630.15 265.32 646.26 261.53 660.68C253.24 692.28 202.38 698.83 197.46 731.13C196.36 738.38 197.95 745.86 196.63 753.08C192.92 773.32 171.47 786.08 151.78 792.05C-5.69003 839.81 18.63 549.63 24.58 576.44" fill="black"/>
+<path id="Vector_7" d="M247.79 283.59C252.99 170.96 320.25 98.8198 398.95 102.46C477.64 106.1 537.96 184.13 532.76 296.76C527.56 409.39 459.55 497.75 380.85 494.11C302.16 490.47 242.59 396.22 247.79 283.59Z" fill="#F2ACD9"/>
+<g id="Group_7">
+<path id="Vector_8" d="M498.929 286.939L497.39 288.429C489.69 295.859 481.329 301.319 472.589 304.779C462.679 308.709 452.27 310.069 441.78 308.839C430.77 307.549 419.669 303.389 408.939 296.319C417.649 287.519 427.259 281.289 437.359 277.699C448.059 273.869 459.309 272.989 470.579 275.119C479.479 276.799 488.41 280.349 497.109 285.799L498.929 286.929V286.939Z" fill="white"/>
+<clipPath id="eye-right"><path d="M498.929 286.939L497.39 288.429C489.69 295.859 481.329 301.319 472.589 304.779C462.679 308.709 452.27 310.069 441.78 308.839C430.77 307.549 419.669 303.389 408.939 296.319C417.649 287.519 427.259 281.289 437.359 277.699C448.059 273.869 459.309 272.989 470.579 275.119C479.479 276.799 488.41 280.349 497.109 285.799L498.929 286.929V286.939Z"/></clipPath><g clip-path="url(#eye-right)"><g class="hi-pupil"><path id="Vector_9" d="M472.589 304.789C462.679 308.719 452.269 310.079 441.779 308.849C436.999 305.279 433.669 299.789 432.999 293.379C432.399 287.559 434.089 282.029 437.359 277.709C448.059 273.879 459.309 272.999 470.579 275.129C474.189 278.629 476.639 283.379 477.199 288.769C477.819 294.739 476.019 300.409 472.579 304.779L472.589 304.789Z" fill="#332B21"/><path id="Vector_21" d="M470.21 282.1L470.99 285.95L474.84 286.73C477.46 287.26 477.46 291.01 474.84 291.53L470.99 292.31L470.21 296.16C469.68 298.78 465.93 298.78 465.41 296.16L464.63 292.31L460.78 291.53C458.16 291 458.16 287.25 460.78 286.73L464.63 285.95L465.41 282.1C465.94 279.48 469.69 279.48 470.21 282.1Z" fill="white"/></g></g>
+</g>
+<path id="Vector_10" d="M415.64 70.2598C412.44 76.0598 406.29 95.2597 404.65 119.99C404.07 128.66 410.68 136.14 419.37 136.54L427.72 136.93C450.22 137.97 468.03 155.38 468.41 176.65C469.38 230.71 480.42 323.97 544.75 326.94C635.51 331.13 568.72 374.15 568.72 374.15L611.15 365.12L570.11 270.16C570.11 270.16 538.82 166.8 528.45 132.16C515.81 89.9497 471.22 64.2798 426.5 72.0698C423.89 71.5398 418.26 70.7898 415.65 70.2598H415.64Z" fill="black"/>
+<g id="Group_8">
+<path id="Vector_11" d="M270.82 285.929L272.33 287.449C279.86 295.049 288.1 300.699 296.76 304.359C306.58 308.509 316.95 310.109 327.47 309.119C338.5 308.079 349.7 304.169 360.58 297.349C352.07 288.349 342.6 281.909 332.59 278.089C321.98 274.019 310.75 272.879 299.43 274.759C290.49 276.239 281.49 279.589 272.67 284.839L270.83 285.929H270.82Z" fill="white"/>
+<clipPath id="eye-left"><path d="M270.82 285.929L272.33 287.449C279.86 295.049 288.1 300.699 296.76 304.359C306.58 308.509 316.95 310.109 327.47 309.119C338.5 308.079 349.7 304.169 360.58 297.349C352.07 288.349 342.6 281.909 332.59 278.089C321.98 274.019 310.75 272.879 299.43 274.759C290.49 276.239 281.49 279.589 272.67 284.839L270.83 285.929H270.82Z"/></clipPath><g clip-path="url(#eye-left)"><g class="hi-pupil"><path id="Vector_12" d="M296.761 304.36C306.581 308.51 316.951 310.11 327.471 309.12C332.331 305.66 335.781 300.25 336.601 293.85C337.331 288.05 335.771 282.48 332.591 278.08C321.981 274.01 310.751 272.87 299.431 274.75C295.741 278.17 293.191 282.86 292.501 288.24C291.741 294.19 293.411 299.9 296.751 304.35L296.761 304.36Z" fill="#332B21"/><path id="Vector_22" d="M329.27 282.1L330.05 285.95L333.9 286.73C336.52 287.26 336.52 291.01 333.9 291.53L330.05 292.31L329.27 296.16C328.74 298.78 324.99 298.78 324.47 296.16L323.69 292.31L319.84 291.53C317.22 291 317.22 287.25 319.84 286.73L323.69 285.95L324.47 282.1C325 279.48 328.75 279.48 329.27 282.1Z" fill="white"/></g></g>
+</g>
+<path id="Vector_13" d="M414.42 74.92L411.67 72.06C377.64 55.7 335.21 66.64 308.46 91.91L303.62 96.48C281.5 117.37 265.78 143.44 258.1 171.98L238.14 246.15L236.93 246.39C236.93 246.39 236.28 250.25 235.3 256.69L217.66 322.25C217.66 322.25 221.57 322.54 227.72 321.56C224.87 360 226.14 396.66 243.24 385.78C271.26 367.96 273.78 311.81 273.85 294.03C279.02 287.72 283.94 280 288.26 270.57C300.71 243.4 313.94 216.97 310.87 190.27C305.89 146.86 381.36 182.99 399.69 140.7C401.5 136.53 402.54 120.13 403.66 105.25C404.53 93.71 408.89 82.71 416.16 73.71L414.39 74.92H414.42Z" fill="black"/>
+<path id="Vector_14" d="M280.98 356.83C283.344 356.83 285.26 354.913 285.26 352.549C285.26 350.186 283.344 348.27 280.98 348.27C278.616 348.27 276.7 350.186 276.7 352.549C276.7 354.913 278.616 356.83 280.98 356.83Z" fill="#332B21"/>
+<path class="mouth" d="M438.01 416.161C425.15 403.861 404.57 400.351 387.33 407.501C370.09 400.351 349.51 403.861 336.65 416.161L335.63 417.131C335.63 417.131 350.55 446.031 387.33 446.511C424.11 446.031 439.03 417.131 439.03 417.131L438.01 416.161Z" fill="#DB6794"/>
+</g>
+<path id="Vector_16" d="M506 262.19C493.65 256.75 480.15 253.97 466.7 253.57C460.1 253.41 453.65 254.839 447.08 255.039L437.14 255.62C433.74 255.76 430.33 256.04 426.62 255.94C426.17 255.96 425.92 255.339 426.27 255.039C434.51 247.829 445.69 244.119 456.58 244.649C463.78 245.219 470.91 246.24 477.87 248.02C481.31 248.95 484.69 250.08 487.98 251.36C494.55 254 500.85 257.18 506.5 261.37C506.94 261.71 506.53 262.47 505.99 262.18L506 262.19Z" fill="black"/>
+<path id="Vector_17" d="M274.06 262.19C286.41 256.75 299.91 253.97 313.36 253.57C319.96 253.41 326.41 254.839 332.98 255.039L342.92 255.62C346.32 255.76 349.73 256.04 353.44 255.94C353.89 255.96 354.14 255.339 353.79 255.039C345.55 247.829 334.37 244.119 323.48 244.649C316.28 245.219 309.15 246.24 302.19 248.02C298.75 248.95 295.37 250.08 292.08 251.36C285.51 254 279.21 257.18 273.56 261.37C273.12 261.71 273.53 262.47 274.07 262.18L274.06 262.19Z" fill="black"/>
+</g>
+<path id="Vector_18" d="M742.36 651.951C788.72 686.591 806.65 749.041 804.27 806.871C803.28 830.921 799.13 855.371 787.41 876.391C769.96 907.671 738 927.781 706.38 944.601C683.52 956.761 659.63 968.081 633.96 971.521C607.71 975.041 581.12 970.131 555.26 964.451C519.3 956.571 482.87 946.831 452.44 926.111C445.21 921.191 438.26 915.551 433.44 908.251C427.44 899.161 425.16 888.191 423 877.521C419.06 858.041 415.14 837.731 420.21 818.521" fill="black"/>
+<path id="Vector_19" d="M264.26 661.761C257.18 679.391 250.01 697.421 249.01 716.391C248.02 735.131 252.76 755.631 242.8 771.551C235.69 782.911 222.53 789.041 209.53 792.281C201.08 794.381 192.03 795.691 185.13 801.011C171.12 811.801 172.45 832.981 175.48 850.401C178.51 867.821 180.84 888.611 167.73 900.491C161.21 906.401 152.22 908.571 143.62 910.401C91.9297 921.401 39.1897 927.481 -13.6503 928.541C-38.1903 929.031 -63.3103 928.331 -86.2703 919.661C-109.23 910.991 -129.93 892.951 -135.81 869.131C-143.94 836.211 -122.26 802.911 -96.1503 781.271C-76.3403 764.861 -51.4103 749.041 -48.1103 723.531C-45.6903 704.811 -56.2203 686.611 -55.9603 667.731C-55.5803 640.161 -32.9003 618.391 -10.3003 602.591C-18.0003 586.981 -13.9303 566.981 -2.24033 554.081C9.44968 541.181 27.5997 535.141 44.9797 536.171C55.7297 536.811 66.4097 539.921 77.1197 538.801C97.3497 536.691 112.66 520.491 128.93 508.291C145.2 496.091 169.34 487.731 184.79 500.961" fill="black"/>
+<path id="Vector_20" d="M498.089 447.191C500.509 466.111 496.449 485.811 486.749 502.231C476.929 518.861 461.849 531.741 450.859 547.621C439.869 563.501 433.329 585.131 442.859 601.921C450.999 616.261 470.119 627.021 466.999 643.211C466.259 647.041 464.239 650.511 461.899 653.621C453.469 664.801 440.849 672.041 431.299 682.281C421.749 692.521 415.539 708.631 423.189 720.351C425.649 724.121 429.299 727.011 431.649 730.841C440.939 746.011 426.299 763.891 415.389 777.951C405.459 790.741 397.779 805.981 397.339 822.171C396.899 838.361 404.959 855.391 419.579 862.341C429.789 867.181 441.619 866.711 452.889 865.921C502.919 862.401 554.869 853.661 595.199 823.831C618.009 806.961 637.179 778.851 629.259 751.611C626.109 740.771 654.039 745.971 656.779 735.021C659.129 725.611 711.369 717.091 719.269 711.451C731.599 702.641 765.009 696.851 772.029 683.421C779.049 669.991 715.609 619.791 708.549 606.381C698.029 586.401 637.869 595.701 615.969 590.201C594.069 584.701 569.139 574.341 564.099 552.331C560.539 536.781 568.499 521.261 573.019 505.951C577.539 490.641 576.659 470.461 562.429 463.231C557.919 460.941 552.629 460.341 548.379 457.591C539.659 451.941 538.399 439.591 531.639 431.701C524.619 423.511 507.249 415.341 497.449 419.831C486.179 433.821 485.659 440.611 484.299 451.311C482.939 461.941 486.169 473.271 482.099 483.191C480.429 487.251 477.609 490.811 476.399 495.031C471.929 510.571 490.519 527.471 482.849 541.711" fill="black"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1">
+<rect width="2545" height="2268" fill="white" transform="translate(-820.15 -690.07)"/>
+</clipPath>
+</defs>
+</svg><span class="grain"></span><img class="photo" src="images/hi/adel-circle.jpg" alt="Adel Fitoussi"></div></div>
+    <div class="piece" data-cursor="grow" data-cx="659.8" style="--x:455.8;--y:772.8;--w:408.0;--h:428.0"><div class="move"><div class="hop"><img src="images/hi/bowtie.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="484.8" style="--x:374.8;--y:598.7;--w:220.0;--h:271.0"><div class="move"><div class="hop"><img src="images/hi/cursor.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="779.4" style="--x:583.9;--y:290.4;--w:391.0;--h:483.0"><div class="move"><div class="hop"><img src="images/hi/glasses.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="1716.4" style="--x:1540.4;--y:538.6;--w:352.0;--h:352.0"><div class="move"><div class="hop"><img src="images/hi/key-pink.svg" alt=""><img class="key-text" src="images/hi/cmd-c.svg" alt="" style="--kx:126.1;--ky:103.2;--kw:89.0;--kh:57.0"></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="1921.3" style="--x:1745.3;--y:653.4;--w:352.0;--h:352.0"><div class="move"><div class="hop"><img src="images/hi/key-blue.svg" alt=""><img class="key-text" src="images/hi/cmd-v.svg" alt="" style="--kx:120.4;--ky:110.4;--kw:90.0;--kh:56.0"></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="551.5" style="--x:424.0;--y:368.0;--w:255.0;--h:250.0"><div class="move"><div class="hop"><img src="images/hi/icon-au.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="1216.4" style="--x:1119.4;--y:65.4;--w:194.0;--h:194.0"><div class="move"><div class="hop"><img src="images/hi/icon-ai.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="1642.5" style="--x:1564.0;--y:400.0;--w:157.0;--h:157.0"><div class="move"><div class="hop"><img src="images/hi/icon-ae.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="1610.0" style="--x:1528.0;--y:836.0;--w:164.0;--h:159.0"><div class="move"><div class="hop"><img src="images/hi/icon-c4d.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="337.0" style="--x:239.0;--y:815.0;--w:196.0;--h:196.0"><div class="move"><div class="hop"><img src="images/hi/icon-485.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="1389.0" style="--x:1293.0;--y:91.0;--w:192.0;--h:190.0"><div class="move"><div class="hop"><img src="images/hi/icon-497.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="1527.4" style="--x:1434.4;--y:500.6;--w:186.0;--h:186.0"><div class="move"><div class="hop"><img src="images/hi/icon-501.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="2097.5" style="--x:2013.0;--y:849.0;--w:169.0;--h:169.0"><div class="move"><div class="hop"><img src="images/hi/icon-507.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="321.8" style="--x:240.3;--y:681.9;--w:163.0;--h:161.0"><div class="move"><div class="hop"><img src="images/hi/icon-517.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="2194.5" style="--x:2110.0;--y:1012.6;--w:169.0;--h:169.0"><div class="move"><div class="hop"><img src="images/hi/icon-471.svg" alt=""></div></div></div>
+    <div class="piece" data-cursor="grow" data-cx="2227.5" style="--x:2171.0;--y:900.0;--w:113.0;--h:113.0"><div class="move"><div class="hop"><img src="images/hi/icon-484.svg" alt=""></div></div></div>
+    <div class="piece label" data-cursor="grow" data-cx="724" style="--cx:724;--cy:220;--rot:-16.1deg;--bg:var(--color-hi-red);--fg:var(--color-cream)"><div class="move"><div class="hop"><span class="label-block">Department Excellence Award<br>2024–2025</span></div></div></div>
+    <div class="piece label" data-cursor="grow" data-cx="1271" style="--cx:1271;--cy:343.5;--rot:6.4deg;--bg:var(--color-hi-blue);--fg:var(--color-cream)"><div class="move"><div class="hop"><span class="label-block">currently at Facetune<br>by Lightricks</span></div></div></div>
+    <a class="piece label" data-cursor="grow" href="Adel-Fitoussi-CV.pdf" target="_blank" rel="noopener" aria-label="Get my CV (PDF)" data-cx="328" style="--cx:328;--cy:1060.5;--rot:-11.4deg;--bg:var(--color-hi-cv);--fg:var(--color-black)"><div class="move"><div class="hop"><span class="label-block">get my CV!</span></div></div></a>
+    <div class="piece label" data-cursor="grow" data-cx="1780" style="--cx:1780;--cy:1075;--rot:0deg;--bg:var(--color-hi-bezalel);--fg:var(--color-black)"><div class="move"><div class="hop"><span class="label-block">Bezalel · Class of 2027</span></div></div></div>
     </div>
-
-    <!-- My photo, with my CV behind it (Figma: "cv").
-         Like the folders on Reach Out: pointing at the photo (or a first tap on a phone) brings the two sheets out,
-         and a click (or a second tap) opens the CV. On a computer they come out above the photo, on a tablet or phone to its right. -->
-    <a class="photo-cv placed" href="Adel-Fitoussi-CV.pdf" target="_blank" rel="noopener" aria-label="Get my CV (PDF)" data-cursor="grow" style="--x-desktop: 1000; --y-desktop: 170; --w-desktop: 380; --h-desktop: 475; --r-desktop: 4; --x-tablet: 40; --y-tablet: 260; --w-tablet: 320; --h-tablet: 400; --r-tablet: -3; --x-phone: 20; --y-phone: 190; --w-phone: 200; --h-phone: 250; --r-phone: -3">
-      <span class="cv-sheets" aria-hidden="true">
-        <span class="cv-back"></span>
-        <span class="cv-front">
-          <!-- The front sheet as in Figma: 1886 × 2505, corners 168, ten blue lines and "GET MY CV!".
-               The lines and the words stay level while the sheet leans 0.55°, so they are drawn a hair turned the other way. -->
-          <svg viewBox="0 0 1886 2505" preserveAspectRatio="none">
-            <rect class="cv-paper" width="1886" height="2505" rx="168"/>
-            <g class="cv-lines">
-              <line x1="265.2" y1="980.5" x2="999.8" y2="973.4"/>
-              <line x1="266.4" y1="1108.5" x2="1410.4" y2="1097.4"/>
-              <line x1="267.7" y1="1236.5" x2="1193.3" y2="1227.5"/>
-              <line x1="268.9" y1="1364.5" x2="1412.9" y2="1353.4"/>
-              <line x1="269.9" y1="1465.5" x2="1413.8" y2="1454.4"/>
-              <line x1="271.2" y1="1599.4" x2="1415.1" y2="1588.4"/>
-              <line x1="272.5" y1="1733.4" x2="882.6" y2="1727.5"/>
-              <line x1="273.8" y1="1867.4" x2="1199.5" y2="1858.5"/>
-              <line x1="275.1" y1="2001.4" x2="1419.0" y2="1990.4"/>
-              <line x1="276.4" y1="2135.4" x2="1011.0" y2="2128.3"/>
-            </g>
-            <text class="cv-title" x="689.7" y="666.4" text-anchor="middle" dominant-baseline="central" transform="rotate(-0.5548 689.7 666.4)">GET MY CV!</text>
-          </svg>
-        </span>
-      </span>
-      <span class="about-photo"><img src="images/adel.jpg" alt="Adel Fitoussi smiling, with long dark hair and a white T-shirt, against a beige wall" width="800" height="1200"></span>
-    </a>
-
   </main>
 
   <!-- The custom cursor (computer only) -->
@@ -108,10 +164,8 @@
   <script src="site.js"></script>
   <!-- Menu buttons and the page transition -->
   <script src="nav-buttons.js"></script>
-  <!-- "Hi I’m Adel" waves on hover, like the home sentence -->
-  <script src="statement-wave.js"></script>
-  <!-- The CV behind the photo: first tap opens it on a phone or tablet -->
-  <script src="cv-sheets.js"></script>
+  <!-- The drawing: the timeline, the eyes, the photo, and the text's letters and stars -->
+  <script src="hi-page.js"></script>
 
 </body>
 </html>

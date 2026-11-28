@@ -324,6 +324,32 @@
   --paper-close-size: 1.25;  /* ...and how much it grows, so the number is easy to read */
   --email-copied-time: 1.6s; /* E-Mail: how long the sheet says "Copied!" after a click (reach-out.js) */
 
+  /* The Hi page: Adel's drawing (Figma 226:339; the frames "hi (new)": 243:345 desktop, 243:515 tablet, 243:685 phone).
+     Inside the drawing, sizes are in the drawing's own pixels (it is 2434 wide), times --hi-unit. */
+  --hi-stage-left: calc(91 * var(--home-unit));    /* Figma: the drawing's left edge */
+  --hi-stage-top: calc(150 * var(--home-unit));    /* Figma: its top, under the menu */
+  --hi-stage-width: calc(1292 * var(--home-unit)); /* Figma: the page width minus both sides */
+  --hi-stage-bottom: calc(100 * var(--home-unit)); /* room under the text */
+  --hi-label-size: 59;     /* the labels' words, in drawing pixels */
+  --hi-tick-size: 59;      /* 00s ... 20s */
+  --hi-text-size: 55;      /* the text under the timeline (Figma: Ratzif22 Bold 55, small caps) */
+  --hi-text-line: 65;      /* its line height */
+  --hi-star-size: 30;      /* the little stars between the phrases */
+  --size-hi-phone-text: 16px; /* phone: the text moves under the drawing, in a size you can read */
+  --color-hi-red: var(--color-character);           /* #ff3300: the award, a star */
+  --color-hi-blue: var(--color-page-projects);      /* #006aff: Facetune, stars */
+  --color-hi-cv: #fc96d5;                           /* Figma: "get my CV!" */
+  --color-hi-bezalel: #f7cc45;                      /* Figma: "Bezalel · Class of 2027" */
+  --color-hi-yellow: var(--color-page-reach-out);   /* #ffca00: a star */
+  --color-hi-pink: var(--color-page-home);          /* #ffa8db: stars */
+  --color-hi-orange: var(--color-folder-orange);    /* #ff8000: stars */
+  --hi-hop-height: 28;     /* how high a thing hops when pointed at, in drawing pixels */
+  --hi-key-height: 22;     /* how high it hops as the playhead passes */
+  --speed-hi-star-turn: 3s;   /* one turn of a star while the mouse is on its line */
+  --speed-hi-twinkle: 3.2s;   /* the stars in the portrait's eyes */
+  /* The portrait's grain: the same brown speckles as the creatures */
+  --grain-hi-portrait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.16 0 0 0 0 0.02 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 0 1 1 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
   /* Hi I'm Adel page */
   /* The CV behind the photo (Figma "cv": two sheets of 1886 × 2505, corners 168).
      The motion is the same as the folders on Reach Out. Sizes are in Figma pixels of the page. */
@@ -373,6 +399,8 @@
   --shorts-gap: calc(16 * var(--home-unit)); /* Figma (28.11) (was 24) */
   --shorts-corner: calc(20 * var(--home-unit));
   --shorts-fade: 6%;         /* how much of each end fades out */
+  --shorts-fade-length: calc(var(--showreel-width) * 0.06); /* the same 6%, as a length */
+  --shorts-edge-glow: calc(70 * var(--home-unit)); /* past each end, the black softens into what is behind */
   --strip-speed: 40;         /* how fast the strip moves by itself, in frame pixels per second */
   --strip-resume: 2.5s;      /* after someone scrolls it, it waits this long before moving again */
   --shorts-dim: 0.45;        /* the other shorts, while one is hovered */
@@ -2397,6 +2425,11 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
 @media (max-width: 900px) {
   :root {
     --home-unit: calc(100vw / 834);
+    /* The Hi page (Figma "hi (new) - tablet") */
+    --hi-stage-left: calc(40 * var(--home-unit));
+    --hi-stage-top: calc(130 * var(--home-unit));
+    --hi-stage-width: calc(754 * var(--home-unit));
+    --hi-stage-bottom: calc(80 * var(--home-unit));
     --nav-top: calc(var(--nav-tablet-top) * var(--home-unit));
     --nav-height: calc(var(--nav-tablet-height) * var(--home-unit));
     --size-nav: calc(var(--nav-tablet-text) * var(--home-unit));
@@ -2516,6 +2549,11 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
 @media (max-width: 600px) {
   :root {
     --home-unit: calc(100vw / 390);
+    /* The Hi page (Figma "hi (new) - phone") */
+    --hi-stage-left: calc(16 * var(--home-unit));
+    --hi-stage-top: calc(100 * var(--home-unit));
+    --hi-stage-width: calc(358 * var(--home-unit));
+    --hi-stage-bottom: calc(60 * var(--home-unit));
     --nav-top: calc(var(--nav-phone-top) * var(--home-unit));
     --nav-height: calc(var(--nav-phone-height) * var(--home-unit));
     --size-nav: calc(var(--nav-phone-text) * var(--home-unit));
@@ -2770,13 +2808,15 @@ html {
 .shorts-edges {
   position: absolute;
   z-index: 1; /* in front of the red creature, under the strip (it comes before it in the page) */
-  left: var(--showreel-left);
+  left: calc(var(--showreel-left) - var(--shorts-edge-glow));
   top: var(--showreel-top);
-  width: var(--showreel-width);
+  width: calc(var(--showreel-width) + var(--shorts-edge-glow) * 2);
   height: var(--showreel-height);
   background: var(--color-background);
-  -webkit-mask-image: linear-gradient(90deg, black var(--shorts-fade), transparent var(--shorts-fade), transparent calc(100% - var(--shorts-fade)), black calc(100% - var(--shorts-fade)));
-          mask-image: linear-gradient(90deg, black var(--shorts-fade), transparent var(--shorts-fade), transparent calc(100% - var(--shorts-fade)), black calc(100% - var(--shorts-fade)));
+  /* see-through far out → black at the strip's end and along its fade → see-through in the middle (and the same on the other side) */
+  --edge-in: calc(var(--shorts-edge-glow) + var(--shorts-fade-length));
+  -webkit-mask-image: linear-gradient(90deg, transparent, black var(--shorts-edge-glow), black var(--edge-in), transparent var(--edge-in), transparent calc(100% - var(--edge-in)), black calc(100% - var(--edge-in)), black calc(100% - var(--shorts-edge-glow)), transparent);
+          mask-image: linear-gradient(90deg, transparent, black var(--shorts-edge-glow), black var(--edge-in), transparent var(--edge-in), transparent calc(100% - var(--edge-in)), black calc(100% - var(--edge-in)), black calc(100% - var(--shorts-edge-glow)), transparent);
   pointer-events: none;
   animation: rise-in var(--speed-reveal) var(--ease-main) backwards;
   animation-delay: 0.7s;
@@ -3611,4 +3651,254 @@ html.is-arriving::before {
     --character-top: max(calc(100dvh - 501 * var(--reach-unit)), calc(49 * var(--reach-unit)));
     --eyes-tilt: 0deg;
   }
+}
+
+/* =========================================
+   The Hi page: Adel's drawing (Figma 226:339), scaled to the screen.
+   Everything inside it is placed in the drawing's own pixels (2434 wide) times --hi-unit.
+   hi-page.js moves it (the timeline, the eyes, the photo, the letters and the stars).
+   ========================================= */
+.hi-main {
+  padding: var(--hi-stage-top) 0 var(--hi-stage-bottom) var(--hi-stage-left);
+}
+
+.hi-stage {
+  position: relative;
+  width: var(--hi-stage-width);
+  aspect-ratio: 2434 / 1735; /* the drawing, down to the end of the text */
+  container-type: inline-size;
+  --hi-unit: calc(100cqw / 2434); /* one pixel of the drawing */
+  font-family: var(--font-new-home);
+  color: var(--color-cream);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Every part has its place and size in drawing pixels */
+.hi-stage > * {
+  position: absolute;
+  left: calc(var(--x) * var(--hi-unit));
+  top: calc(var(--y) * var(--hi-unit));
+  width: calc(var(--w) * var(--hi-unit));
+  height: calc(var(--h) * var(--hi-unit));
+}
+.hi-stage img { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.hi-stage .move,
+.hi-stage .hop { position: relative; width: 100%; height: 100%; }
+
+/* The timeline: 00s ... 20s with a small line under each, and the playhead on top */
+.hi-stage > .tick {
+  left: calc(var(--cx) * var(--hi-unit));
+  top: calc(1216 * var(--hi-unit));
+  width: 0;
+  height: calc(110 * var(--hi-unit));
+}
+.hi-stage .tick span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% 0;
+  font-size: calc(var(--hi-tick-size) * var(--hi-unit));
+  font-weight: 500;
+  line-height: 1.1;
+}
+.hi-stage .tick::after {
+  content: "";
+  position: absolute;
+  left: calc(-3 * var(--hi-unit));
+  top: calc(78 * var(--hi-unit));
+  width: calc(6 * var(--hi-unit));
+  height: calc(31 * var(--hi-unit));
+  border-radius: calc(3 * var(--hi-unit));
+  background-color: var(--color-cream);
+}
+.hi-stage .playhead { z-index: 3; }
+
+/* The keys carry their words (cmd+C, cmd+V) */
+.hi-stage .key-text {
+  position: absolute;
+  left: calc(var(--kx) * var(--hi-unit));
+  top: calc(var(--ky) * var(--hi-unit));
+  width: calc(var(--kw) * var(--hi-unit));
+  height: calc(var(--kh) * var(--hi-unit));
+}
+
+/* The labels: blocks the size of their words, with a little room around them.
+   --cx, --cy is the label's middle, --rot its turn, --bg and --fg its colors. */
+.hi-stage > .label {
+  left: calc(var(--cx) * var(--hi-unit));
+  top: calc(var(--cy) * var(--hi-unit));
+  width: auto;
+  height: auto;
+  translate: -50% -50%;
+  rotate: var(--rot);
+  z-index: 2;
+  color: inherit;
+  text-decoration: none;
+}
+.hi-stage .label-block {
+  display: block;
+  padding: 0.18em 0.55em 0.24em;
+  border-radius: 0.5em;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-size: calc(var(--hi-label-size) * var(--hi-unit));
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+}
+.hi-stage a.label:focus-visible { outline: none; }
+.hi-stage a.label:focus-visible .label-block { outline: 2px solid var(--color-cream); outline-offset: 4px; }
+
+/* Each thing waits small and hidden until the playhead passes it the first time (hi-page.js adds is-in),
+   then pops in with a little bounce */
+.hi-stage .piece .move {
+  scale: 0;
+  opacity: 0;
+}
+.hi-stage .piece.is-in .move {
+  scale: 1;
+  opacity: 1;
+  transition: scale var(--speed-playful) var(--ease-playful), opacity var(--speed-small) var(--ease-main);
+}
+
+/* After that, each thing gives a little hop as the playhead passes it, like a keyframe */
+.hi-stage .piece.is-key .move { animation: hi-keyframe-hop var(--speed-letter-hop) var(--ease-letter-wave); }
+@keyframes hi-keyframe-hop {
+  0%, 100% { translate: 0 0; }
+  40% { translate: 0 calc(var(--hi-key-height) * var(--hi-unit) * -1); }
+}
+
+/* Pointing at a thing: it hops and leans a little */
+.hi-stage .hop.is-hopping { animation: hi-hop var(--speed-letter-hop) var(--ease-letter-wave); }
+@keyframes hi-hop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(calc(var(--hi-hop-height) * var(--hi-unit) * -1)) rotate(-6deg); }
+}
+
+/* The portrait: drawn inline so its pupils can follow the mouse */
+.hi-stage .portrait { z-index: 1; }
+.portrait-drawing { display: block; width: 100%; height: 100%; overflow: visible; }
+.portrait-drawing .hi-pupil { transition: transform var(--speed-small) var(--ease-main); }
+
+/* The little stars in the eyes twinkle now and then */
+.portrait-drawing .sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hi-twinkle var(--speed-hi-twinkle) ease-in-out infinite;
+}
+.portrait-drawing .hi-pupil-left .sparkle { animation-delay: 0.25s; }
+@keyframes hi-twinkle {
+  0%, 72%, 100% { transform: scale(1) rotate(0); }
+  80% { transform: scale(1.6) rotate(45deg); }
+  88% { transform: scale(0.8) rotate(90deg); }
+}
+
+/* Grain on the portrait, like the creatures: light on the top right, more toward the edges */
+.hi-stage .grain {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background-image: var(--grain-hi-portrait);
+  background-size: calc(480 * var(--hi-unit)) calc(480 * var(--hi-unit));
+  -webkit-mask-image: radial-gradient(circle at 70% 22%, transparent 26%, rgba(0, 0, 0, 0.6) 50%, black 70%);
+          mask-image: radial-gradient(circle at 70% 22%, transparent 26%, rgba(0, 0, 0, 0.6) 50%, black 70%);
+  opacity: 0.75;
+  mix-blend-mode: multiply;
+}
+
+/* The real photo: opens in a circle that grows from the mouse (hi-page.js sets --photo-x, --photo-y) */
+.hi-stage .photo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  clip-path: circle(0% at var(--photo-x, 50%) var(--photo-y, 50%));
+  transition: clip-path var(--speed-reveal) var(--ease-main);
+}
+.hi-stage .portrait.is-photo .photo { clip-path: circle(75% at var(--photo-x, 50%) var(--photo-y, 50%)); }
+
+/* The text under the timeline (Figma 239:709): three centered lines in small caps,
+   with little colored stars between the phrases */
+.hi-stage > .hi-text {
+  left: 0;
+  top: calc(1503 * var(--hi-unit));
+  width: 100%;
+  height: auto;
+  margin: 0;
+  font-size: calc(var(--hi-text-size) * var(--hi-unit));
+  font-weight: 700;
+  line-height: calc(var(--hi-text-line) * var(--hi-unit));
+  letter-spacing: 0.03em;
+  font-variant-caps: all-small-caps;
+  text-align: center;
+}
+.hi-text-line { display: block; white-space: nowrap; }
+
+.hi-text .spark {
+  display: inline-block;
+  width: calc(var(--hi-star-size) * var(--hi-unit));
+  height: calc(var(--hi-star-size) * var(--hi-unit));
+  margin: 0 0.5em;
+  vertical-align: 0.05em;
+  background-color: var(--c);
+  -webkit-mask: url("images/hi/spark.svg") center / contain no-repeat;
+          mask: url("images/hi/spark.svg") center / contain no-repeat;
+  transition: rotate var(--speed-reveal) var(--ease-main); /* settling, after the mouse leaves the line */
+}
+.hi-text-line > .spark:first-child { margin-inline-start: 0; }
+.hi-text-line > .spark:last-child { margin-inline-end: 0; }
+
+/* The stars of a line turn while the mouse is on it (every other one the other way) */
+.hi-text-line.is-spinning .spark { animation: hi-star-turn var(--speed-hi-star-turn) linear infinite; }
+.hi-text-line.is-spinning .spark.turn-back { animation-direction: reverse; }
+@keyframes hi-star-turn { to { rotate: 360deg; } }
+
+/* Letters near the mouse jump and take a color for a moment, like the home sentence */
+.hi-text .word { display: inline-block; white-space: nowrap; }
+.hi-text .ch {
+  display: inline-block;
+  white-space: pre;
+  transition: color var(--speed-small) var(--ease-main);
+}
+.hi-text .ch.is-lit {
+  color: var(--letter-color);
+  animation: letter-hop var(--speed-letter-hop) var(--ease-letter-wave);
+}
+
+/* Phone (Figma "hi (new) - phone"): the drawing stays the same, and the text moves under it
+   in a size you can read. Each phrase stays whole; lines break between phrases, the stars between them. */
+@media (max-width: 600px) {
+  .hi-stage { aspect-ratio: auto; }
+  .hi-stage::before {
+    content: "";
+    display: block;
+    aspect-ratio: 2434 / 1480; /* room for the drawing and the timeline */
+  }
+  .hi-stage > .hi-text {
+    position: relative;
+    left: auto;
+    top: auto;
+    padding-top: 8px;
+    font-size: var(--size-hi-phone-text);
+    line-height: 1.5;
+  }
+  .hi-text-line { white-space: normal; margin-bottom: 0.6em; }
+  .hi-text .phrase { white-space: nowrap; }
+  .hi-text .spark { width: 0.6em; height: 0.6em; margin: 0 0.45em; }
+}
+
+/* Without animations: everything is in its place at once, and nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .hi-stage .piece .move { scale: 1; opacity: 1; transition: none; }
+  .hi-stage .piece.is-key .move,
+  .hi-stage .hop.is-hopping,
+  .portrait-drawing .sparkle,
+  .hi-text .ch.is-lit,
+  .hi-text-line.is-spinning .spark { animation: none; }
+  .hi-stage .photo,
+  .portrait-drawing .hi-pupil,
+  .hi-text .spark { transition: none; }
 }
