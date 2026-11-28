@@ -96,10 +96,10 @@
   --logo-open-width: calc(152 * var(--home-unit));
   --logo-more-width: calc(66.1 * var(--home-unit)); /* the exact width of " I’m Adel" */
   --logo-text-offset: calc(8 * var(--home-unit));
-  --statement-top: calc(170 * var(--home-unit)); /* four lines with my name (was 227 for three) */
+  --statement-top: calc(195 * var(--home-unit)); /* Figma (28.11): three lines from here */
   --statement-left: calc(91 * var(--home-unit));
   --statement-width: calc(1032 * var(--home-unit));
-  --statement-height: calc(368.6 * var(--home-unit)); /* 4 × 92.16 */
+  --statement-height: calc(144 * var(--home-unit)); /* 3 × 48 */
   --button-round-corner: calc(26 * var(--home-unit));
 
   /* ----- Shared by the new pages ----- */
@@ -364,13 +364,13 @@
 
   /* Home page: the showreel placeholder under the statement (desktop only) */
   --showreel-left: calc(91 * var(--home-unit));
-  --showreel-top: calc(560 * var(--home-unit));
+  --showreel-top: calc(408 * var(--home-unit)); /* Figma (28.11): closer to the sentence */
   --showreel-width: calc(1292 * var(--home-unit));
-  --showreel-height: calc(368 * var(--home-unit));
+  --showreel-height: calc(234 * var(--home-unit)); /* smaller shorts (was 368) */
   --showreel-border: 2px;
   --size-showreel: calc(36 * var(--home-unit));
   /* The moving strip of shorts in that place */
-  --shorts-gap: calc(24 * var(--home-unit));
+  --shorts-gap: calc(16 * var(--home-unit)); /* Figma (28.11) (was 24) */
   --shorts-corner: calc(20 * var(--home-unit));
   --shorts-fade: 6%;         /* how much of each end fades out */
   --strip-speed: 40;         /* how fast the strip moves by itself, in frame pixels per second */
@@ -2412,19 +2412,20 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --statement-line-height: calc(69.12 * var(--home-unit));
     --size-home-statement: calc(42 * var(--home-unit));
     --home-statement-line-height: calc(40.32 * var(--home-unit));
-    --statement-top: calc(140 * var(--home-unit));
+    --statement-top: calc(152 * var(--home-unit)); /* Figma (28.11) */
     --statement-left: calc(40 * var(--home-unit));
     --statement-width: calc(760 * var(--home-unit));
-    --statement-height: calc(276.5 * var(--home-unit)); /* four lines, 4 × 69.12 */
+    --statement-height: calc(121 * var(--home-unit)); /* three lines, 3 × 40.32 */
 
     --character-left: calc(-81 * var(--home-unit));
-    --character-top: calc(830 * var(--home-unit)); /* under the strip of projects (was 761 before the name line) */
+    --character-top: calc(548 * var(--home-unit)); /* Figma (28.11): right under the strip of projects */
     --character-size: calc(1003 * var(--home-unit));
     /* The strip of shorts: between the sentence and the character, the whole width of the screen */
     --showreel-left: 0px;
-    --showreel-top: calc(450 * var(--home-unit)); /* under the four lines (was 381) */
+    --showreel-top: calc(307 * var(--home-unit)); /* Figma (28.11) */
     --showreel-width: calc(834 * var(--home-unit));
-    --showreel-height: calc(340 * var(--home-unit));
+    --showreel-height: calc(261 * var(--home-unit)); /* smaller shorts (was 340) */
+    --shorts-gap: calc(19 * var(--home-unit));
     --eyes-left: 26%;
     --eyes-top: 20.7%;
 
@@ -2537,11 +2538,11 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --statement-height: auto;
 
     --character-left: calc(-45 * var(--home-unit));
-    --character-top: calc(718 * var(--home-unit)); /* under the strip of projects (was 674 before the name line) */
+    --character-top: calc(528 * var(--home-unit)); /* Figma (28.11): right under the strip of projects */
     --character-size: calc(509 * var(--home-unit));
     /* The strip of shorts: between the sentence and the character, the whole width of the screen */
     --showreel-left: 0px;
-    --showreel-top: calc(418 * var(--home-unit)); /* under the smaller sentence, six lines with my name (was 374) */
+    --showreel-top: calc(297 * var(--home-unit)); /* Figma (28.11) */
     --showreel-width: calc(390 * var(--home-unit));
     --showreel-height: calc(260 * var(--home-unit));
     --eyes-left: 23.2%;
