@@ -330,7 +330,11 @@
   --hi-stage-top: calc(150 * var(--home-unit));    /* Figma: its top, under the menu */
   --hi-stage-width: calc(1292 * var(--home-unit)); /* Figma: the page width minus both sides */
   --hi-stage-bottom: calc(100 * var(--home-unit)); /* room under the text */
-  --hi-fit-bottom: calc(40 * var(--home-unit));     /* computer: room under the text, when the drawing fits the screen */
+  --hi-fit-bottom: calc(24 * var(--home-unit));     /* computer: room under the timeline, when the drawing fills the first screen */
+  --hi-fit-top: calc(110 * var(--home-unit));       /* computer: the drawing starts a little closer to the menu */
+  --hi-design-width: 2434;   /* the drawing's width in its own pixels (the phone has its own, narrower drawing) */
+  --hi-playhead-start: 127;  /* where the playhead runs, in drawing pixels (hi-page.js) */
+  --hi-playhead-end: 2391;
   --hi-smallest-width: calc(760 * var(--home-unit)); /* on a very short screen it doesn't get smaller than this (then it scrolls) */
   --hi-label-size: 59;     /* the labels' words, in drawing pixels */
   --hi-tick-size: 59;      /* 00s ... 20s */
@@ -3653,7 +3657,7 @@ html.is-arriving::before {
   width: var(--hi-stage-width);
   aspect-ratio: 2434 / 1735; /* the drawing, down to the end of the text */
   container-type: inline-size;
-  --hi-unit: calc(100cqw / 2434); /* one pixel of the drawing */
+  --hi-unit: calc(100cqw / var(--hi-design-width)); /* one pixel of the drawing */
   font-family: var(--font-new-home);
   color: var(--color-cream);
   user-select: none;
@@ -3842,28 +3846,61 @@ html.is-arriving::before {
   animation: letter-hop var(--speed-letter-hop) var(--ease-letter-wave);
 }
 
-/* Computer: the whole drawing fits on one screen, without scrolling.
+/* Computer: the drawing and the timeline fill the first screen, and the text starts just under them (a short scroll).
    It is as wide as Figma says, unless the screen is too short for that: then it gets smaller (and stays in the middle). */
 @media (min-width: 901px) {
-  .hi-main { --hi-stage-bottom: var(--hi-fit-bottom); }
+  .hi-main { padding-top: var(--hi-fit-top); }
   .hi-stage {
     width: min(
       var(--hi-stage-width),
-      max(calc((100dvh - var(--hi-stage-top) - var(--hi-fit-bottom)) * 2434 / 1735), var(--hi-smallest-width))
+      max(calc((100dvh - var(--hi-fit-top) - var(--hi-fit-bottom)) * 2434 / 1480), var(--hi-smallest-width))
     );
     margin-inline: auto;
   }
 }
 
-/* Phone (Figma "hi (new) - phone"): the drawing stays the same, and the text moves under it
-   in a size you can read. Each phrase stays whole; lines break between phrases, the stars between them. */
+/* Phone: its own taller drawing, so everything is bigger. The same things are placed around the portrait
+   (--px, --py, and --pcx, --pcy, --prot for the labels, in the phone drawing's pixels, 1200 wide),
+   the timeline is narrower with every other second, and the text moves under it in a size you can read.
+   Each phrase stays whole; lines break between phrases, the stars between them. */
 @media (max-width: 600px) {
+  :root {
+    --hi-design-width: 1200;
+    --hi-playhead-start: 80;
+    --hi-playhead-end: 1140;
+  }
   .hi-stage { aspect-ratio: auto; }
   .hi-stage::before {
     content: "";
     display: block;
-    aspect-ratio: 2434 / 1480; /* room for the drawing and the timeline */
+    aspect-ratio: 1200 / 1880; /* room for the drawing and the timeline */
   }
+  .hi-stage > .piece,
+  .hi-stage > .playhead {
+    left: calc(var(--px, var(--x)) * var(--hi-unit));
+    top: calc(var(--py) * var(--hi-unit));
+  }
+  .hi-stage > .label {
+    left: calc(var(--pcx) * var(--hi-unit));
+    top: calc(var(--pcy) * var(--hi-unit));
+    rotate: var(--prot);
+  }
+  .hi-stage > .tick {
+    left: calc(var(--pcx) * var(--hi-unit));
+    top: calc(1635 * var(--hi-unit)); /* above the bar, as on the computer */
+  }
+  .hi-stage > .tick.is-odd { display: none; }
+  /* The bar, drawn here (the picture of it is for the wide drawing): cream, round ends, blue at both ends */
+  .hi-stage > .timeline-bar {
+    left: 0;
+    top: calc(var(--py) * var(--hi-unit));
+    width: calc(var(--pw) * var(--hi-unit));
+    border-radius: calc(19 * var(--hi-unit));
+    overflow: hidden;
+    background-color: var(--color-cream);
+    border-inline: calc(43 * var(--hi-unit)) solid var(--color-hi-blue);
+  }
+  .hi-stage > .timeline-bar img { display: none; }
   .hi-stage > .hi-text {
     position: relative;
     left: auto;

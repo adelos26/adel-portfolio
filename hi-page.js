@@ -14,9 +14,7 @@ const hiRoot = getComputedStyle(document.documentElement);
 
 // ----- 1. The timeline -----
 const playhead = hiStage.querySelector(".playhead");
-const PLAYHEAD_START = 127;  // in drawing pixels: from 00s...
-const PLAYHEAD_END = 2391;   // ...to the blue end of the bar
-const PLAYHEAD_HALF = 29;    // half the playhead's width
+const PLAYHEAD_HALF = 29;    // half the playhead's width, in drawing pixels
 const RUN_TIME = 7000;       // one way, in milliseconds
 const RUN_PAUSE = 600;       // a short rest at each end
 
@@ -28,25 +26,43 @@ function placePlayhead(x) {
   playhead.style.left = "calc(" + (x - PLAYHEAD_HALF) + " * var(--hi-unit))";
 }
 
+// Where the playhead runs, and where the middle of each thing is, in drawing pixels.
+// The computer and the phone have different drawings (styles.css), so this is measured again when the screen changes.
+let playheadStart = 0, playheadEnd = 0;
+function measureDrawing() {
+  const styles = getComputedStyle(document.documentElement);
+  const designWidth = parseFloat(styles.getPropertyValue("--hi-design-width"));
+  playheadStart = parseFloat(styles.getPropertyValue("--hi-playhead-start"));
+  playheadEnd = parseFloat(styles.getPropertyValue("--hi-playhead-end"));
+  const stageBox = hiStage.getBoundingClientRect();
+  const unit = stageBox.width / designWidth;
+  hiPieces.forEach(function (piece) {
+    const box = piece.getBoundingClientRect();
+    piece.middle = (box.left + box.width / 2 - stageBox.left) / unit;
+  });
+}
+measureDrawing();
+window.addEventListener("resize", measureDrawing);
+
 function playTimeline() {
   if (hiReduceMotion) return;
   let isForward = true;
   let runStart = performance.now();
-  let lastX = PLAYHEAD_START;
+  let lastX = playheadStart;
 
   function frame(now) {
     const t = Math.min(1, (now - runStart) / RUN_TIME);
     const eased = easeInOut(t);
     const x = isForward
-      ? PLAYHEAD_START + (PLAYHEAD_END - PLAYHEAD_START) * eased
-      : PLAYHEAD_END - (PLAYHEAD_END - PLAYHEAD_START) * eased;
+      ? playheadStart + (playheadEnd - playheadStart) * eased
+      : playheadEnd - (playheadEnd - playheadStart) * eased;
     placePlayhead(x);
 
     // The things whose middle the playhead just crossed
     const low = Math.min(lastX, x);
     const high = Math.max(lastX, x);
     hiPieces.forEach(function (piece) {
-      const middle = Number(piece.dataset.cx);
+      const middle = piece.middle;
       if (middle < low || middle > high) return;
       piece.classList.remove("is-key");
       void piece.offsetWidth; // starts the hop again
