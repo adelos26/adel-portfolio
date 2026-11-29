@@ -87,6 +87,7 @@
   --statement-line-height: calc(92.16 * var(--home-unit));
   /* The home sentence: three long lines, so smaller than the other titles (the longest line fits the block) */
   --size-home-statement: calc(48 * var(--home-unit)); /* Figma (29.11): Bricolage Grotesque SemiBold 48 */
+  --weight-home-statement: 600;
   --home-statement-line-height: calc(55 * var(--home-unit)); /* Figma: a line every 55 */
   /* Its letters near the mouse jump and take a color for a moment (statement-wave.js) */
   --speed-letter-hop: 0.6s;
@@ -339,19 +340,23 @@
   --email-copied-time: 1.6s; /* E-Mail: how long the sheet says "Copied!" after a click (reach-out.js) */
 
   /* The Hi page: Adel's drawing (Figma 226:339; the frames "hi (new)": 243:345 desktop, 243:515 tablet, 243:685 phone).
-     Inside the drawing, sizes are in the drawing's own pixels (it is 2434 wide), times --hi-unit. */
+     Inside the drawing, sizes are in the drawing's own pixels (it is 3015 wide: Figma 253:646, 29.11.2026), times --hi-unit. */
   --hi-stage-left: calc(91 * var(--home-unit));    /* Figma: the drawing's left edge */
   --hi-stage-top: calc(150 * var(--home-unit));    /* Figma: its top, under the menu */
   --hi-stage-width: calc(1292 * var(--home-unit)); /* Figma: the page width minus both sides */
   --hi-stage-bottom: calc(100 * var(--home-unit)); /* room under the text */
   --hi-fit-bottom: calc(40 * var(--home-unit));     /* computer: room under the text, when the drawing fits the screen */
   --hi-smallest-width: calc(760 * var(--home-unit)); /* on a very short screen it doesn't get smaller than this (then it scrolls) */
-  --hi-label-size: 59;     /* the labels' words, in drawing pixels */
+  --hi-label-size: 59;     /* the labels' words, in drawing pixels (Figma: Outfit Bold 59) */
+  --color-hi-cv-text: #7c2e5c;        /* Figma 29.11: "Get My CV!" on pink */
+  --color-hi-facetune: #005cff;       /* "Currently At Facetune" */
+  --color-hi-honors-text: #841a00;    /* "Honors Student" on red */
+  --color-hi-bezalel-text: #9f7e00;   /* "Bezalel Graduate" on yellow */
   --hi-tick-size: 59;      /* 00s ... 20s */
-  --hi-hop-height: 28;     /* how high a thing hops when pointed at, in drawing pixels */
-  --hi-text-size: 55;      /* the text under the drawing (Figma: Bold 55, small caps; now in Outfit) */
-  --hi-text-line: 65;      /* its line height */
-  --hi-star-size: 30;      /* the little stars between the phrases */
+  --hi-text-size: 66;      /* the text under the drawing (Figma 29.11: Outfit Medium 66, small caps) */
+  --hi-text-line: 72;      /* its line height */
+  --hi-star-width: 35;     /* the little stars between the phrases */
+  --hi-star-height: 30;
   --size-hi-phone-text: 16px; /* phone: the text moves under the drawing, in a size you can read */
   --color-hi-red: var(--color-character);           /* #ff3300: the award, a star */
   --color-hi-blue: var(--color-page-projects);      /* #006aff: Facetune, stars */
@@ -833,6 +838,12 @@ body {
   width: max(var(--logo-open-width), var(--logo-fit-width, 0px));
 }
 
+/* While the box is open, the menu buttons it would cover fade away, so "Hi I’m Adel" shows whole (a phone; site.js marks them) */
+.nav-logo:is(:hover, :focus-visible, .is-open) + nav .nav-button.is-under-logo {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* .is-open: the box was clicked or tapped, so it stays open until the next page (nav-buttons.js) */
 .nav-logo:hover .nav-logo-more,
 .nav-logo:focus-visible .nav-logo-more,
@@ -850,7 +861,8 @@ body {
   animation-delay: calc(var(--order) * var(--reveal-step));
   transition:
     border-radius var(--speed-large) var(--ease-main),
-    background-color var(--speed-small) var(--ease-main);
+    background-color var(--speed-small) var(--ease-main),
+    opacity var(--speed-small) var(--ease-main);
 }
 
 /* The button of the page we are on: always round, in that page's color */
@@ -995,7 +1007,7 @@ html.is-arriving::before { pointer-events: auto; }
   justify-content: center;
   font-family: var(--font-title);
   font-size: var(--size-home-statement);
-  font-weight: 600; /* SemiBold */
+  font-weight: var(--weight-home-statement); /* SemiBold; Regular on a phone */
   line-height: var(--home-statement-line-height);
   letter-spacing: 0.02em; /* Figma: 1 at 48 */
   color: var(--color-home-text);
@@ -1649,7 +1661,7 @@ h2.project-label {
 .project-film {
   position: relative;
   display: block;
-  width: calc(100% - var(--project-side) * 2);
+  width: var(--project-film-width, calc(100% - var(--project-side) * 2));
   margin-inline: auto;
   border-radius: var(--project-film-corner);
   overflow: hidden;
@@ -2604,14 +2616,15 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --button-round-corner: calc(22 * var(--home-unit));
 
     /* The page is longer by the strip of shorts and its gap (was 844) */
-    --home-height: calc(1100 * var(--home-unit)); /* one more line of the sentence (was 1056) */
+    --home-height: calc(879 * var(--home-unit)); /* Figma phone (29.11) */
     --size-statement: calc(56 * var(--home-unit));
-    --size-home-statement: calc(34 * var(--home-unit)); /* the home sentence wraps by itself here; small enough to end above the shorts */
+    --size-home-statement: calc(25 * var(--home-unit)); /* Figma phone (29.11): Bricolage Regular 25 */
+    --weight-home-statement: 400;
     --home-statement-line-height: calc(32.64 * var(--home-unit));
     --statement-line-height: calc(44.16 * var(--home-unit));
-    --statement-top: calc(100 * var(--home-unit));
-    --statement-left: calc(20 * var(--home-unit));
-    --statement-width: calc(350 * var(--home-unit));
+    --statement-top: calc(106 * var(--home-unit));
+    --statement-left: calc(18 * var(--home-unit));
+    --statement-width: calc(344 * var(--home-unit));
     --statement-height: auto;
 
     --character-left: calc(-45 * var(--home-unit));
@@ -2635,8 +2648,14 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --size-project-title: calc(40 * var(--home-unit));
     --project-details-gap: calc(16 * var(--home-unit));
     --project-film-corner: calc(14 * var(--home-unit));
+    --project-film-width: calc(335 * var(--home-unit));  /* Figma phone (29.11): centered */
+    --project-details-columns: calc(101 * var(--home-unit)) calc(101 * var(--home-unit)) 1fr;
+    --project-block-gap: calc(3 * var(--home-unit));     /* a section title, then its text right under it */
+    --project-next-gap: calc(11 * var(--home-unit));
+    --size-body-phone: calc(14 * var(--home-unit));      /* Figma phone: the text 14, a line every 24 */
+    --body-line-phone: calc(24 * var(--home-unit));
     --project-side: calc(20 * var(--home-unit));
-    --project-section-gap: calc(28 * var(--home-unit));
+    --project-section-gap: calc(17 * var(--home-unit)); /* Figma phone (29.11) */
     --project-film-gap: calc(12 * var(--home-unit));
     --wander-button-height: calc(48 * var(--home-unit));
     --wander-button-arrow: calc(36 * var(--home-unit));
@@ -2645,7 +2664,7 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --wander-button-gap: calc(10 * var(--home-unit));
     --wander-link-gap: calc(12 * var(--home-unit));
     --project-head-gap: calc(8 * var(--home-unit));
-    --project-label-gap: calc(16 * var(--home-unit));
+    --project-label-gap: calc(19 * var(--home-unit));
     --project-grid-gap: calc(16 * var(--home-unit));
     --project-bottom: calc(64 * var(--home-unit));
     --size-project-small: max(var(--size-small-text-min), calc(16 * var(--home-unit))); /* not under 15px on small phones */
@@ -3673,7 +3692,7 @@ html.is-arriving::before {
 
 /* =========================================
    The Hi page: Adel's drawing (Figma 226:339), scaled to the screen.
-   Everything inside it is placed in the drawing's own pixels (2434 wide) times --hi-unit.
+   Everything inside it is placed in the drawing's own pixels (3015 wide) times --hi-unit.
    hi-page.js moves it (a hop on click, the eyes, the photo, the letters and the stars).
    ========================================= */
 .hi-main {
@@ -3684,9 +3703,9 @@ html.is-arriving::before {
 .hi-stage {
   position: relative;
   width: var(--hi-stage-width);
-  aspect-ratio: 2434 / 1520; /* the drawing, down to the end of the text */
+  aspect-ratio: 3015 / 1464; /* the drawing, down to the end of the text (Figma 253:646) */
   container-type: inline-size;
-  --hi-unit: calc(100cqw / 2434); /* one pixel of the drawing */
+  --hi-unit: calc(100cqw / 3015); /* one pixel of the drawing */
   font-family: var(--font-new-home);
   color: var(--color-cream);
   user-select: none;
@@ -3717,44 +3736,31 @@ html.is-arriving::before {
 
 /* The labels: blocks the size of their words, with a little room around them.
    --cx, --cy is the label's middle, --rot its turn, --bg and --fg its colors. */
+/* The labels: rounded blocks with the words in the middle, in their place and size from Figma (--x, --y, --w, --h; --r: the corners) */
 .hi-stage > .label {
-  left: calc(var(--cx) * var(--hi-unit));
-  top: calc(var(--cy) * var(--hi-unit));
-  width: auto;
-  height: auto;
-  translate: -50% -50%;
-  rotate: var(--rot);
   z-index: 2;
   color: inherit;
   text-decoration: none;
 }
 .hi-stage .label-block {
-  display: block;
-  padding: 0.18em 0.55em 0.24em;
-  border-radius: 0.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--r) * var(--hi-unit));
   background-color: var(--bg);
   color: var(--fg);
   font-size: calc(var(--hi-label-size) * var(--hi-unit));
-  font-weight: 500;
-  line-height: 1.15;
-  text-align: center;
+  font-weight: 700;
+  line-height: 1;
   white-space: nowrap;
 }
 .hi-stage a.label:focus-visible { outline: none; }
 .hi-stage a.label:focus-visible .label-block { outline: 2px solid var(--color-cream); outline-offset: 4px; }
 
-}
-
-}
-
-/* Pointing at a thing: it hops and leans a little */
-.hi-stage .hop.is-hopping { animation: hi-hop var(--speed-letter-hop) var(--ease-letter-wave); }
-@keyframes hi-hop {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  40% { transform: translateY(calc(var(--hi-hop-height) * var(--hi-unit) * -1)) rotate(-6deg); }
-
 /* The portrait: drawn inline so its pupils can follow the mouse */
-.hi-stage .portrait { z-index: 1; }
+.hi-stage .portrait { z-index: 0; } /* Figma 29.11: the portrait is at the back; the glasses, the keys and the rest sit on top of it */
 .portrait-drawing { display: block; width: 100%; height: 100%; overflow: visible; }
 .portrait-drawing .hi-pupil { transition: transform var(--speed-small) var(--ease-main); }
 
@@ -3800,23 +3806,22 @@ html.is-arriving::before {
    with little colored stars between the phrases */
 .hi-stage > .hi-text {
   left: 0;
-  top: calc(1290 * var(--hi-unit)); /* just under the drawing */
+  top: calc(1232 * var(--hi-unit)); /* Figma 29.11 */
   width: 100%;
   height: auto;
   margin: 0;
   font-size: calc(var(--hi-text-size) * var(--hi-unit));
-  font-weight: 700;
+  font-weight: 500; /* Medium */
   line-height: calc(var(--hi-text-line) * var(--hi-unit));
-  letter-spacing: 0.03em;
-  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em; /* the letters as written, as Figma shows them */
   text-align: center;
 }
 .hi-text-line { display: block; white-space: nowrap; }
 
 .hi-text .spark {
   display: inline-block;
-  width: calc(var(--hi-star-size) * var(--hi-unit));
-  height: calc(var(--hi-star-size) * var(--hi-unit));
+  width: calc(var(--hi-star-width) * var(--hi-unit));
+  height: calc(var(--hi-star-height) * var(--hi-unit));
   margin: 0 0.5em;
   vertical-align: 0.05em;
   background-color: var(--c);
@@ -3851,7 +3856,7 @@ html.is-arriving::before {
   .hi-stage {
     width: min(
       var(--hi-stage-width),
-      max(calc((100dvh - var(--hi-stage-top) - var(--hi-fit-bottom)) * 2434 / 1520), var(--hi-smallest-width))
+      max(calc((100dvh - var(--hi-stage-top) - var(--hi-fit-bottom)) * 3015 / 1464), var(--hi-smallest-width))
     );
     margin-inline: auto;
   }
@@ -3864,7 +3869,7 @@ html.is-arriving::before {
   .hi-stage::before {
     content: "";
     display: block;
-    aspect-ratio: 2434 / 1270; /* room for the drawing */
+    aspect-ratio: 3015 / 1200; /* room for the drawing */
   }
   .hi-stage > .hi-text {
     position: relative;
@@ -3881,7 +3886,6 @@ html.is-arriving::before {
 
 /* Without animations: everything is in its place at once, and nothing moves */
 @media (prefers-reduced-motion: reduce) {
-  .hi-stage .hop.is-hopping,
   .portrait-drawing .sparkle,
   .hi-text .ch.is-lit,
   .hi-text-line.is-spinning .spark { animation: none; }
@@ -3940,26 +3944,38 @@ html.is-arriving::before {
 .archive-thing:focus-visible { rotate: 0deg; scale: 1.04; z-index: 2; }
 .archive-thing:focus-visible { outline: 2px solid var(--color-cream); outline-offset: 3px; }
 
-/* Phone: two columns, each work still a little turned, so it stays big enough to see */
-@media (max-width: 600px) {
-  .archive-main { padding-top: calc(100 * var(--home-unit)); }
-  .archive-wall {
-    height: auto;
-    columns: 2;
-    column-gap: var(--shorts-gap);
-  }
-  .archive-thing {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 100%;
-    margin-bottom: var(--shorts-gap);
-    break-inside: avoid;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .archive-thing { transition: none; }
+}
+
+/* =========================================
+   Hi page: a click (or a tap) plays each thing's own little animation (hi-page.js picks it by data-thing).
+   Two sets to choose from (29.11.2026): A and B.
+   ========================================= */
+.hi-stage .hop.is-playing { animation: var(--thing-animation) var(--speed-playful) var(--ease-letter-wave); }
+
+/* Set A */
+@keyframes hi-glasses-peek { 25% { rotate: -14deg; scale: 1.08; } 55% { rotate: 10deg; } 80% { rotate: -4deg; } }
+@keyframes hi-cursor-click { 30% { translate: -10% -10%; } 55% { translate: 0 0; scale: 0.82; } 75% { scale: 1.06; } }
+@keyframes hi-hourglass-turn { 100% { rotate: 180deg; } }
+@keyframes hi-key-press { 35% { translate: 0 8%; scale: 1 0.92; } 70% { translate: 0 -3%; scale: 1; } }
+@keyframes hi-icon-jelly { 25% { scale: 1.25 0.8; } 50% { scale: 0.85 1.2; } 75% { scale: 1.08 0.95; } }
+@keyframes hi-award-swing { 20% { rotate: 12deg; } 45% { rotate: -9deg; } 70% { rotate: 5deg; } 90% { rotate: -2deg; } }
+@keyframes hi-label-pulse { 40% { scale: 1.15; } 70% { scale: 0.96; } }
+@keyframes hi-cv-shake { 20%, 60% { translate: -6% 0; } 40%, 80% { translate: 6% 0; } }
+@keyframes hi-label-bounce { 40% { translate: 0 -35%; } 70% { translate: 0 6%; } }
+
+/* Set B */
+@keyframes hi-glasses-flip { 50% { scale: -1 1; } }
+@keyframes hi-spin { 100% { rotate: 360deg; } }
+@keyframes hi-squash { 30% { scale: 1.3 0.7; } 60% { scale: 0.9 1.15; } }
+@keyframes hi-key-jump { 40% { translate: 0 -40%; rotate: -8deg; } 70% { translate: 0 4%; } }
+@keyframes hi-coin-flip { 100% { transform: rotateY(360deg); } }
+@keyframes hi-label-wobble { 20% { rotate: -8deg; } 40% { rotate: 7deg; } 60% { rotate: -5deg; } 80% { rotate: 3deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hi-stage .hop.is-playing { animation: none; }
 }
 
 /* =========================================
@@ -4074,4 +4090,25 @@ html.is-arriving::before {
   .film-controls,
   .film-big-button,
   .film-timeline-dot { transition: none; }
+}
+
+/* Phone (Figma 29.11): a section title sits right on its text; Year / Role / Tools close together; smaller text */
+@media (max-width: 600px) {
+  .project-block { gap: var(--project-block-gap); }
+  .project-next { gap: var(--project-next-gap); }
+  .project-details { column-gap: 0; }
+  .project-body { font-size: var(--size-body-phone); line-height: var(--body-line-phone); }
+
+  /* Archive: each work in its place from Figma ("archive - phone (29.11)"), in pixels of the 390 frame */
+  .archive-main { padding-top: calc(100 * var(--home-unit)); }
+  .archive-title { margin-bottom: calc(41.6 * var(--home-unit)); }
+  .archive-wall { columns: auto; height: calc(1050 * var(--home-unit)); }
+  .archive-thing {
+    position: absolute;
+    left: calc(var(--px) * var(--home-unit));
+    top: calc(var(--py) * var(--home-unit));
+    width: calc(158 * var(--home-unit));
+    margin: 0;
+    rotate: var(--prot);
+  }
 }

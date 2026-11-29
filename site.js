@@ -210,6 +210,11 @@ function fitLogo() {
     const sideRoom = 12; // a little space on each side of the words, in pixels
     logo.style.setProperty("--logo-more-fit", moreWidth + "px");
     logo.style.setProperty("--logo-fit-width", Math.ceil(hiWidth + moreWidth + sideRoom * 2) + "px");
+    // The menu buttons the open box would cover (on a phone) step aside while it is open (styles.css: .is-under-logo)
+    const openRight = logo.getBoundingClientRect().left + Math.max(logo.offsetWidth, hiWidth + moreWidth + sideRoom * 2);
+    document.querySelectorAll(".nav-button").forEach(function (button) {
+      button.classList.toggle("is-under-logo", button.getBoundingClientRect().left < openRight + 4);
+    });
   });
 }
 fitLogo();
