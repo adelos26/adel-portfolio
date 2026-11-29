@@ -82,11 +82,11 @@ const HOP_RADIUS = 0.8; // how close, in letter heights
 const HOP_HOLD = 450;   // milliseconds a letter stays changed after the pointer moves on
 
 function setUpHops(title, letters) {
-  title.addEventListener("pointermove", function (event) {
+  function hopNear(x, y) {
     const reach = parseFloat(getComputedStyle(title).fontSize) * HOP_RADIUS;
     letters.forEach(function (letter) {
       const box = letter.getBoundingClientRect();
-      const distance = Math.hypot(box.left + box.width / 2 - event.clientX, box.top + box.height / 2 - event.clientY);
+      const distance = Math.hypot(box.left + box.width / 2 - x, box.top + box.height / 2 - y);
       if (distance > reach) return;
       if (letter.classList.contains("is-hopping")) {
         clearTimeout(letter.hopTimer); // still near: stay a little longer
@@ -96,5 +96,15 @@ function setUpHops(title, letters) {
       }
       letter.hopTimer = setTimeout(function () { letter.classList.remove("is-hopping"); }, HOP_HOLD);
     });
+  }
+  // The mouse
+  title.addEventListener("pointermove", function (event) {
+    if (event.pointerType === "mouse") hopNear(event.clientX, event.clientY);
   });
+  // A finger: a tap, and also dragging across the sentence (the page still scrolls as usual)
+  function onTouch(event) {
+    Array.from(event.touches).forEach(function (touch) { hopNear(touch.clientX, touch.clientY); });
+  }
+  title.addEventListener("touchstart", onTouch, { passive: true });
+  title.addEventListener("touchmove", onTouch, { passive: true });
 }

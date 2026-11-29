@@ -10,7 +10,7 @@
   --color-pupil: #090909;      /* almost black (used inside pupil.svg) */
 
   /* Font */
-  --font-main: "Martian Mono", monospace;
+  --font-main: "Outfit", sans-serif; /* (29.11.2026) the site's text font everywhere (was Martian Mono) */
 
   /* The Figma frame is 1280 × 832 px.
      One "unit" = 1 Figma pixel, scaled so the whole frame fits the screen. */
@@ -49,11 +49,11 @@
   --color-wheel-shadow: rgba(0, 0, 0, 0.79);
 
   /* Font */
-  --font-home: "Kumar One", serif;
+  --font-home: var(--font-main); /* (29.11.2026) was Kumar One */
   --size-home-text: calc(96 * var(--home-unit));
 
   /* Sizes and spaces */
-  --home-height: calc(1008 * var(--home-unit)); /* the home frame in Figma is 1474 × 1008 */
+  --home-height: calc(844 * var(--home-unit)); /* the home frame in Figma is 1474 × 844 (29.11.2026) */
   --intro-top: calc(406 * var(--home-unit));
   --intro-left: calc(202 * var(--home-unit));
   --intro-right: calc(201 * var(--home-unit));
@@ -73,18 +73,21 @@
 
   /* ----- New home page (home-2.html) ----- */
   /* Colors are shared with the home page above.
-     Ratzif22 is installed on this computer; other computers will see the sans-serif fallback. */
-  --font-new-home: "Ratzif22", "Barlow Semi Condensed", sans-serif; /* Barlow Semi Condensed (Google Fonts) is the closest stand-in */
+     (29.11.2026) Outfit and Bricolage Grotesque come from Google Fonts. */
+  --font-new-home: "Outfit", sans-serif;              /* the site's text (29.11.2026: Outfit instead of Ratzif22) */
+  --font-title: "Bricolage Grotesque", sans-serif;    /* big titles: the home sentence, project names (Figma 29.11.2026) */
+  --font-nav: var(--font-new-home);                   /* the menu buttons: Outfit too (29.11.2026) */
   --color-page-home: #ffa8db;      /* pink */
   --color-page-projects: #006aff;  /* blue */
   --color-page-reach-out: #ffca00; /* yellow */
+  --color-page-archive: var(--color-folder-orange); /* orange (29.11.2026) */
   --size-nav: calc(23 * var(--home-unit));
   --size-logo: calc(20 * var(--home-unit));
   --size-statement: calc(96 * var(--home-unit));
   --statement-line-height: calc(92.16 * var(--home-unit));
   /* The home sentence: three long lines, so smaller than the other titles (the longest line fits the block) */
-  --size-home-statement: calc(50 * var(--home-unit)); /* the longest line ends before the red creature */
-  --home-statement-line-height: calc(48 * var(--home-unit)); /* 0.96 of the size, like before */
+  --size-home-statement: calc(48 * var(--home-unit)); /* Figma (29.11): Bricolage Grotesque SemiBold 48 */
+  --home-statement-line-height: calc(55 * var(--home-unit)); /* Figma: a line every 55 */
   /* Its letters near the mouse jump and take a color for a moment (statement-wave.js) */
   --speed-letter-hop: 0.6s;
   --letter-hop-height: -0.25em;
@@ -95,11 +98,10 @@
   --logo-width: calc(59 * var(--home-unit));
   --logo-open-width: calc(152 * var(--home-unit));
   --logo-more-width: calc(66.1 * var(--home-unit)); /* the exact width of " I’m Adel" */
-  --logo-text-offset: calc(8 * var(--home-unit));
-  --statement-top: calc(195 * var(--home-unit)); /* Figma (28.11): three lines from here */
-  --statement-left: calc(91 * var(--home-unit));
+  --statement-top: calc(180 * var(--home-unit)); /* Figma (29.11): three lines from here */
+  --statement-left: calc(49 * var(--home-unit)); /* Figma (29.11) */
   --statement-width: calc(1032 * var(--home-unit));
-  --statement-height: calc(144 * var(--home-unit)); /* 3 × 48 */
+  --statement-height: calc(165 * var(--home-unit)); /* 3 × 55 */
   --button-round-corner: calc(26 * var(--home-unit));
 
   /* ----- Shared by the new pages ----- */
@@ -216,7 +218,12 @@
   --film-button-gap: 16px;      /* from the corner of the film */
 
   /* Project page */
-  --project-top: calc(120 * var(--home-unit));  /* less room above the title (was 170) */
+  --project-top: calc(174 * var(--home-unit));  /* Figma (29.11): the title starts here */
+  --size-project-title: calc(96 * var(--home-unit)); /* Figma: Bricolage Grotesque ExtraBold 96 */
+  --project-title-spacing: 0.115em;              /* Figma: 11 at 96 */
+  --project-details-gap: calc(31 * var(--home-unit)); /* between the title and Year / Role / Tools */
+  --project-details-columns: calc(418 * var(--home-unit)) calc(358 * var(--home-unit)) 1fr; /* Figma: their middles */
+  --project-film-corner: calc(24 * var(--home-unit));
   --project-side: calc(91 * var(--home-unit));
   --project-section-gap: calc(47 * var(--home-unit)); /* between the sections (Figma) */
   --project-film-gap: calc(21 * var(--home-unit));    /* above and below the film (Figma) */
@@ -232,7 +239,7 @@
   --wander-link-gap: calc(20 * var(--home-unit));         /* between the button and its note */
   --project-head-gap: calc(11 * var(--home-unit));    /* between the title and the details (Figma) */
   --project-label-gap: calc(32 * var(--home-unit));
-  --project-label-column: calc(432 * var(--home-unit));
+  --project-label-column: calc(205 * var(--home-unit)); /* Figma (29.11): the text starts at 296 */
   --project-grid-gap: calc(24 * var(--home-unit));
   --back-to-top-size: 56px;   /* the blue round button that goes back to the top */
   --back-to-top-edge: 24px;   /* its distance from the corner of the screen */
@@ -246,10 +253,9 @@
   /* Section titles and body text, the same on every page (Figma "op-doc - case study") */
   --size-section-title: calc(24 * var(--home-unit)); /* was 32 (Figma); smaller after the lecturer's notes */
   --size-body-text: calc(24 * var(--home-unit));     /* was 32 (Figma: ExtraLight 32) */
-  --weight-section-title: 500; /* Medium */
+  --weight-section-title: 700; /* Figma: Outfit Bold */
   --weight-body-text: 200;    /* ExtraLight */
-  /* Ratzif22 has no light weight, so body text uses the stand-in font, as in Figma */
-  --font-body-text: "Barlow Semi Condensed", sans-serif;
+  --font-body-text: var(--font-new-home); /* Figma: Outfit ExtraLight */
   --color-section-title: var(--color-page-home); /* pink */
 
   /* Reach Out page: its Figma frame is 1440 wide */
@@ -334,7 +340,7 @@
   --hi-smallest-width: calc(760 * var(--home-unit)); /* on a very short screen it doesn't get smaller than this (then it scrolls) */
   --hi-label-size: 59;     /* the labels' words, in drawing pixels */
   --hi-tick-size: 59;      /* 00s ... 20s */
-  --hi-text-size: 55;      /* the text under the timeline (Figma: Ratzif22 Bold 55, small caps) */
+  --hi-text-size: 55;      /* the text under the drawing (Figma: Bold 55, small caps; now in Outfit) */
   --hi-text-line: 65;      /* its line height */
   --hi-star-size: 30;      /* the little stars between the phrases */
   --size-hi-phone-text: 16px; /* phone: the text moves under the drawing, in a size you can read */
@@ -346,7 +352,6 @@
   --color-hi-pink: var(--color-page-home);          /* #ffa8db: stars */
   --color-hi-orange: var(--color-folder-orange);    /* #ff8000: stars */
   --hi-hop-height: 28;     /* how high a thing hops when pointed at, in drawing pixels */
-  --hi-key-height: 22;     /* how high it hops as the playhead passes */
   --speed-hi-star-turn: 3s;   /* one turn of a star while the mouse is on its line */
   --speed-hi-twinkle: 3.2s;   /* the stars in the portrait's eyes */
   /* The portrait's grain: the same brown speckles as the creatures */
@@ -358,7 +363,7 @@
   --color-cv-sheet: #ffffff;  /* Figma: the front sheet is white */
   --color-cv-back: #006aff;   /* Figma: the sheet behind it, and the lines */
   --color-cv-title: #ff8000;  /* Figma: "GET MY CV!" */
-  --font-cv-title: var(--font-new-home); /* Figma: Ratzif22 Bold */
+  --font-cv-title: var(--font-new-home);
   --cv-width: calc(230 * var(--home-unit));   /* small enough that a few lines show above the photo, under the top of the page */
   --cv-wait-top: calc(40 * var(--home-unit));  /* where the sheets wait, hidden behind the photo */
   /* Where each sheet goes when it comes out (from where it waits behind the photo), and how much it leans.
@@ -392,17 +397,13 @@
 
   /* Home page: the showreel placeholder under the statement (desktop only) */
   --showreel-left: calc(91 * var(--home-unit));
-  --showreel-top: calc(408 * var(--home-unit)); /* Figma (28.11): closer to the sentence */
+  --showreel-top: calc(400 * var(--home-unit)); /* Figma (29.11) */
   --showreel-width: calc(1292 * var(--home-unit));
   --showreel-height: calc(234 * var(--home-unit)); /* smaller shorts (was 368) */
-  /* The second strip, of small things: right under the projects, a little lower, moving the other way */
-  --small-strip-gap: calc(40 * var(--home-unit));
-  --small-strip-top: calc(var(--showreel-top) + var(--showreel-height) + var(--small-strip-gap));
-  --small-strip-height: calc(220 * var(--home-unit));
   --showreel-border: 2px;
   --size-showreel: calc(36 * var(--home-unit));
   /* The moving strip of shorts in that place */
-  --shorts-gap: calc(16 * var(--home-unit)); /* Figma (28.11) (was 24) */
+  --shorts-gap: calc(28 * var(--home-unit)); /* Figma (29.11) (was 16) */
   --shorts-corner: calc(20 * var(--home-unit));
   --strip-speed: 40;         /* how fast the strip moves by itself, in frame pixels per second */
   --strip-resume: 2.5s;      /* after someone scrolls it, it waits this long before moving again */
@@ -473,8 +474,8 @@
   --color-folder-blue: #2501fe;
 
   /* Fonts */
-  --font-folders-title: "Kumar One", serif;
-  --font-folder-label: "Krub", sans-serif;
+  --font-folders-title: var(--font-new-home); /* Outfit (29.11.2026; was Kumar One) */
+  --font-folder-label: var(--font-new-home);  /* Outfit (29.11.2026; was Krub) */
   --size-folders-title: calc(128 * var(--folders-unit));
   --size-folder-label: calc(36 * var(--folders-unit));
 
@@ -787,12 +788,13 @@ body {
   background-color: var(--color-home-text);
   color: var(--color-wheel-text);
   text-decoration: none;
+  border-radius: var(--button-round-corner); /* always round (29.11.2026) */
+  line-height: 1; /* the words sit exactly in the middle of the button */
 }
 
 .nav-logo {
   left: var(--logo-left);
   width: var(--logo-width);
-  padding-top: var(--logo-text-offset);
   font-family: var(--font-new-home);
   font-size: var(--size-logo);
   font-weight: 700; /* Bold */
@@ -834,7 +836,7 @@ body {
 .nav-button {
   left: calc(var(--left) * var(--home-unit));
   width: calc(var(--width) * var(--home-unit));
-  font-family: var(--font-new-home);
+  font-family: var(--font-nav);
   font-size: var(--size-nav);
   animation: rise-in var(--speed-reveal) var(--ease-main) backwards;
   animation-delay: calc(var(--order) * var(--reveal-step));
@@ -847,12 +849,6 @@ body {
 .nav-button-current {
   border-radius: var(--button-round-corner);
   background-color: var(--page-color);
-}
-
-/* A menu button is a rectangle. On hover it becomes round (Variant2 in Figma). */
-.nav-button:hover,
-.nav-button:focus-visible {
-  border-radius: var(--button-round-corner);
 }
 
 /* On hover each letter turns one full circle, one after another.
@@ -989,11 +985,11 @@ html.is-arriving::before { pointer-events: auto; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  font-family: var(--font-new-home);
+  font-family: var(--font-title);
   font-size: var(--size-home-statement);
-  font-weight: 400;
+  font-weight: 600; /* SemiBold */
   line-height: var(--home-statement-line-height);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em; /* Figma: 1 at 48 */
   color: var(--color-home-text);
 }
 
@@ -1592,17 +1588,31 @@ html.is-arriving::before { pointer-events: auto; }
 .project-title,
 .project-next-title {
   margin: 0;
-  font-size: var(--size-statement);
-  font-weight: 400;
+  font-family: var(--font-title);
+  font-size: var(--size-project-title);
+  font-weight: 800; /* ExtraBold */
+  font-variation-settings: "opsz" 96;
   line-height: 0.96;
   letter-spacing: 0.04em;
   color: var(--color-cream);
   text-decoration: none;
 }
 
+/* The project's name: in the middle, its letters spaced out (Figma 29.11) */
+.project-title {
+  text-align: center;
+  letter-spacing: var(--project-title-spacing);
+}
+
+/* Year / Role / Tools: under the title, each in the middle of its column */
+.project-head { gap: var(--project-details-gap); }
+.project-details { text-align: center; }
+.project-details dd { margin: 0; font-weight: 300; /* Light */ }
+.project-details .project-label { font-weight: 700; /* Bold */ }
+
 .project-details {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: var(--project-details-columns);
   margin: 0;
   row-gap: var(--project-head-gap); /* more than three details wrap to a second row */
   column-gap: var(--project-grid-gap); /* long details (on a phone) don't touch the next one */
@@ -1627,11 +1637,14 @@ h2.project-label {
   font-size: var(--size-project-small);
 }
 
-/* The film, the full width of the screen */
+/* The film: inside the page's sides, with round corners (Figma 29.11; it was the full width of the screen) */
 .project-film {
   position: relative;
   display: block;
-  width: 100%;
+  width: calc(100% - var(--project-side) * 2);
+  margin-inline: auto;
+  border-radius: var(--project-film-corner);
+  overflow: hidden;
   aspect-ratio: 16 / 9;
   background-color: var(--color-black);
 }
@@ -2112,7 +2125,6 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
 
 .project-body {
   margin: 0;
-  max-width: 34em;
   font-family: var(--font-body-text);
   font-size: var(--size-body-text);
   font-weight: var(--weight-body-text);
@@ -2254,6 +2266,14 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
 }
 
 .project-next { gap: var(--project-label-gap); }
+.project-next .project-label { color: var(--color-page-reach-out); } /* Figma: yellow */
+
+/* A few words in the text, bold and underlined (Figma 29.11) */
+.project-highlight {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 
 /* =========================================
    Reach Out page: the folders
@@ -2445,7 +2465,7 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --button-round-corner: calc(24 * var(--home-unit));
 
     /* The page is longer by the strip of shorts and its gap (was 1112) */
-    --home-height: calc(1760 * var(--home-unit)); /* the second strip of small things (was 1536) */
+    --home-height: calc(1536 * var(--home-unit)); /* one more line of the sentence (was 1467) */
     --size-statement: calc(72 * var(--home-unit));
     --statement-line-height: calc(69.12 * var(--home-unit));
     --size-home-statement: calc(42 * var(--home-unit));
@@ -2456,15 +2476,13 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --statement-height: calc(121 * var(--home-unit)); /* three lines, 3 × 40.32 */
 
     --character-left: calc(-81 * var(--home-unit));
-    --character-top: calc(772 * var(--home-unit)); /* right under the strip of small things (was 548, under the projects) */
+    --character-top: calc(548 * var(--home-unit)); /* Figma (28.11): right under the strip of projects */
     --character-size: calc(1003 * var(--home-unit));
     /* The strip of shorts: between the sentence and the character, the whole width of the screen */
     --showreel-left: 0px;
     --showreel-top: calc(307 * var(--home-unit)); /* Figma (28.11) */
     --showreel-width: calc(834 * var(--home-unit));
     --showreel-height: calc(261 * var(--home-unit)); /* smaller shorts (was 340) */
-    --small-strip-gap: calc(24 * var(--home-unit));
-    --small-strip-height: calc(200 * var(--home-unit));
     --shorts-gap: calc(19 * var(--home-unit));
     --eyes-left: 26%;
     --eyes-top: 20.7%;
@@ -2475,6 +2493,11 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --work-row-bottom: calc(12 * var(--home-unit));
 
     --project-top: calc(96 * var(--home-unit));
+    --size-project-title: calc(64 * var(--home-unit));
+    --project-details-gap: calc(20 * var(--home-unit));
+    --project-details-columns: repeat(3, minmax(0, 1fr));
+    --project-label-column: calc(150 * var(--home-unit));
+    --project-film-corner: calc(20 * var(--home-unit));
     --project-side: calc(40 * var(--home-unit));
     --project-section-gap: calc(36 * var(--home-unit));
     --project-film-gap: calc(16 * var(--home-unit));
@@ -2572,7 +2595,7 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --button-round-corner: calc(22 * var(--home-unit));
 
     /* The page is longer by the strip of shorts and its gap (was 844) */
-    --home-height: calc(1316 * var(--home-unit)); /* the second strip of small things (was 1100) */
+    --home-height: calc(1100 * var(--home-unit)); /* one more line of the sentence (was 1056) */
     --size-statement: calc(56 * var(--home-unit));
     --size-home-statement: calc(34 * var(--home-unit)); /* the home sentence wraps by itself here; small enough to end above the shorts */
     --home-statement-line-height: calc(32.64 * var(--home-unit));
@@ -2583,15 +2606,13 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --statement-height: auto;
 
     --character-left: calc(-45 * var(--home-unit));
-    --character-top: calc(744 * var(--home-unit)); /* right under the strip of small things (was 528, under the projects) */
+    --character-top: calc(528 * var(--home-unit)); /* Figma (28.11): right under the strip of projects */
     --character-size: calc(509 * var(--home-unit));
     /* The strip of shorts: between the sentence and the character, the whole width of the screen */
     --showreel-left: 0px;
     --showreel-top: calc(297 * var(--home-unit)); /* Figma (28.11) */
     --showreel-width: calc(390 * var(--home-unit));
     --showreel-height: calc(260 * var(--home-unit));
-    --small-strip-gap: calc(16 * var(--home-unit));
-    --small-strip-height: calc(200 * var(--home-unit));
     --eyes-left: 23.2%;
     --eyes-top: 16.1%;
 
@@ -2602,6 +2623,9 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --work-row-bottom: calc(12 * var(--home-unit));
 
     --project-top: calc(80 * var(--home-unit));
+    --size-project-title: calc(40 * var(--home-unit));
+    --project-details-gap: calc(16 * var(--home-unit));
+    --project-film-corner: calc(14 * var(--home-unit));
     --project-side: calc(20 * var(--home-unit));
     --project-section-gap: calc(28 * var(--home-unit));
     --project-film-gap: calc(12 * var(--home-unit));
@@ -3641,7 +3665,7 @@ html.is-arriving::before {
 /* =========================================
    The Hi page: Adel's drawing (Figma 226:339), scaled to the screen.
    Everything inside it is placed in the drawing's own pixels (2434 wide) times --hi-unit.
-   hi-page.js moves it (the timeline, the eyes, the photo, the letters and the stars).
+   hi-page.js moves it (a hop on click, the eyes, the photo, the letters and the stars).
    ========================================= */
 .hi-main {
   padding: var(--hi-stage-top) var(--hi-stage-left) var(--hi-stage-bottom);
@@ -3651,7 +3675,7 @@ html.is-arriving::before {
 .hi-stage {
   position: relative;
   width: var(--hi-stage-width);
-  aspect-ratio: 2434 / 1735; /* the drawing, down to the end of the text */
+  aspect-ratio: 2434 / 1520; /* the drawing, down to the end of the text */
   container-type: inline-size;
   --hi-unit: calc(100cqw / 2434); /* one pixel of the drawing */
   font-family: var(--font-new-home);
@@ -3672,33 +3696,6 @@ html.is-arriving::before {
 .hi-stage .move,
 .hi-stage .hop { position: relative; width: 100%; height: 100%; }
 
-/* The timeline: 00s ... 20s with a small line under each, and the playhead on top */
-.hi-stage > .tick {
-  left: calc(var(--cx) * var(--hi-unit));
-  top: calc(1216 * var(--hi-unit));
-  width: 0;
-  height: calc(110 * var(--hi-unit));
-}
-.hi-stage .tick span {
-  position: absolute;
-  left: 0;
-  top: 0;
-  translate: -50% 0;
-  font-size: calc(var(--hi-tick-size) * var(--hi-unit));
-  font-weight: 500;
-  line-height: 1.1;
-}
-.hi-stage .tick::after {
-  content: "";
-  position: absolute;
-  left: calc(-3 * var(--hi-unit));
-  top: calc(78 * var(--hi-unit));
-  width: calc(6 * var(--hi-unit));
-  height: calc(31 * var(--hi-unit));
-  border-radius: calc(3 * var(--hi-unit));
-  background-color: var(--color-cream);
-}
-.hi-stage .playhead { z-index: 3; }
 
 /* The keys carry their words (cmd+C, cmd+V) */
 .hi-stage .key-text {
@@ -3737,11 +3734,6 @@ html.is-arriving::before {
 .hi-stage a.label:focus-visible { outline: none; }
 .hi-stage a.label:focus-visible .label-block { outline: 2px solid var(--color-cream); outline-offset: 4px; }
 
-/* Everything is there from the start. As the playhead passes a thing, it gives a little hop, like a keyframe */
-.hi-stage .piece.is-key .move { animation: hi-keyframe-hop var(--speed-letter-hop) var(--ease-letter-wave); }
-@keyframes hi-keyframe-hop {
-  0%, 100% { translate: 0 0; }
-  40% { translate: 0 calc(var(--hi-key-height) * var(--hi-unit) * -1); }
 }
 
 /* Pointing at a thing: it hops and leans a little */
@@ -3794,11 +3786,11 @@ html.is-arriving::before {
 }
 .hi-stage .portrait.is-photo .photo { clip-path: circle(75% at var(--photo-x, 50%) var(--photo-y, 50%)); }
 
-/* The text under the timeline (Figma 239:709): three centered lines in small caps,
+/* The text under the drawing (Figma 239:709; the timeline above it was removed, 29.11.2026): three centered lines in small caps,
    with little colored stars between the phrases */
 .hi-stage > .hi-text {
   left: 0;
-  top: calc(1503 * var(--hi-unit));
+  top: calc(1290 * var(--hi-unit)); /* just under the drawing */
   width: 100%;
   height: auto;
   margin: 0;
@@ -3849,7 +3841,7 @@ html.is-arriving::before {
   .hi-stage {
     width: min(
       var(--hi-stage-width),
-      max(calc((100dvh - var(--hi-stage-top) - var(--hi-fit-bottom)) * 2434 / 1735), var(--hi-smallest-width))
+      max(calc((100dvh - var(--hi-stage-top) - var(--hi-fit-bottom)) * 2434 / 1520), var(--hi-smallest-width))
     );
     margin-inline: auto;
   }
@@ -3862,7 +3854,7 @@ html.is-arriving::before {
   .hi-stage::before {
     content: "";
     display: block;
-    aspect-ratio: 2434 / 1480; /* room for the drawing and the timeline */
+    aspect-ratio: 2434 / 1270; /* room for the drawing */
   }
   .hi-stage > .hi-text {
     position: relative;
@@ -3879,7 +3871,6 @@ html.is-arriving::before {
 
 /* Without animations: everything is in its place at once, and nothing moves */
 @media (prefers-reduced-motion: reduce) {
-  .hi-stage .piece.is-key .move,
   .hi-stage .hop.is-hopping,
   .portrait-drawing .sparkle,
   .hi-text .ch.is-lit,
@@ -3889,87 +3880,74 @@ html.is-arriving::before {
   .hi-text .spark { transition: none; }
 }
 
+
 /* =========================================
-   Home page: the second strip, of small things (not projects).
-   It moves the other way from the projects (projects-strip.js), and a click opens it big, like a story (small-things.js).
+   Archive: small works, scattered like a collage (29.11.2026). A click enlarges one (archive.js).
    ========================================= */
-.small-strip {
+.archive-main {
+  padding: calc(170 * var(--home-unit)) var(--project-side) calc(100 * var(--home-unit));
+}
+.archive-title {
+  margin: 0 0 calc(48 * var(--home-unit));
+  font-family: var(--font-title);
+  font-size: var(--size-project-title);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  color: var(--color-cream);
+}
+
+/* The wall: each work placed in pixels of a 1292-wide wall, so the collage keeps its shape at every width */
+.archive-wall {
+  position: relative;
+  container-type: inline-size;
+  height: calc(820 * 100cqw / 1292);
+}
+.archive-thing {
   position: absolute;
-  z-index: 1; /* in front of the red creature */
-  left: 0;
-  top: var(--small-strip-top);
-  width: 100%;
-  height: var(--small-strip-height);
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-  user-select: none;
-  -webkit-user-select: none;
-  animation: rise-in var(--speed-reveal) var(--ease-main) backwards;
-  animation-delay: 0.85s; /* just after the projects */
-}
-.small-strip::-webkit-scrollbar { display: none; }
-.is-loading .small-strip { animation-play-state: paused; }
-
-.small-strip-track {
-  display: flex;
-  gap: var(--shorts-gap);
-  width: max-content;
-  height: 100%;
-}
-
-.small-thing {
-  display: block;
-  height: 100%;
+  left: calc(var(--cx) * 100cqw / 1292);
+  top: calc(var(--cy) * 100cqw / 1292);
+  width: calc(var(--cw) * 100cqw / 1292);
   aspect-ratio: var(--ratio);
   padding: 0;
   border: 0;
   border-radius: var(--shorts-corner);
   overflow: hidden;
   background-color: var(--color-scrollbar);
+  rotate: var(--cr);
   cursor: zoom-in;
-  transition: opacity var(--speed-small) var(--ease-main), scale var(--speed-small) var(--ease-main);
+  transition: rotate var(--speed-small) var(--ease-main), scale var(--speed-small) var(--ease-main);
 }
-.small-thing img,
-.small-thing video {
+.archive-thing video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   pointer-events: none;
-  -webkit-user-drag: none;
 }
-/* Like the projects: the others dim a little while one is pointed at */
-.small-strip:hover .small-thing,
-.small-strip:focus-within .small-thing {
-  opacity: var(--shorts-dim);
-  scale: var(--shorts-dim-scale);
-}
-.small-strip .small-thing:hover,
-.small-strip .small-thing:focus-visible {
-  opacity: 1;
-  scale: 1;
-}
-.small-thing:focus-visible { outline: 2px solid var(--color-cream); outline-offset: 3px; }
+/* Pointing at a work: it straightens up and comes forward */
+.archive-thing:hover,
+.archive-thing:focus-visible { rotate: 0deg; scale: 1.04; z-index: 2; }
+.archive-thing:focus-visible { outline: 2px solid var(--color-cream); outline-offset: 3px; }
 
-@media (hover: hover) and (pointer: fine) {
-  .small-strip { cursor: grab; }
-  .small-strip.is-dragging { cursor: grabbing; }
-  .small-strip.is-dragging .small-thing { pointer-events: none; } /* a drag never enlarges a picture */
+/* Phone: two columns, each work still a little turned, so it stays big enough to see */
+@media (max-width: 600px) {
+  .archive-main { padding-top: calc(100 * var(--home-unit)); }
+  .archive-wall {
+    height: auto;
+    columns: 2;
+    column-gap: var(--shorts-gap);
+  }
+  .archive-thing {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin-bottom: var(--shorts-gap);
+    break-inside: avoid;
+  }
 }
-
-/* In the story (the viewer's styles are above, "A short, open full screen, like a story"), a picture fills the frame like a video */
-.story-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.story-image[hidden],
-.story-video[hidden] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .small-strip { animation: none; }
-  .small-thing { transition: none; }
+  .archive-thing { transition: none; }
 }

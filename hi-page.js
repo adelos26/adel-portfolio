@@ -1,7 +1,6 @@
 // The Hi page: Adel's drawing comes alive.
-// 1. The timeline: the playhead runs slowly from 00s to 20s and back, again and again,
-//    and each thing gives a little hop as the playhead passes it. Everything is on the page from the start.
-// 2. Pointing at a thing makes it hop.
+// 1. (The timeline was removed, 29.11.2026.)
+// 2. Clicking a thing (or tapping it on a phone) makes it hop.
 // 3. The portrait: its eyes follow the mouse (sideways only), and on the round picture itself
 //    the real photo opens in a circle from the mouse (a tap on a phone).
 // 4. The text: letters near the mouse jump and take a color, like the home page,
@@ -12,70 +11,15 @@ const hiReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").mat
 const hiPieces = Array.from(hiStage.querySelectorAll(".piece"));
 const hiRoot = getComputedStyle(document.documentElement);
 
-// ----- 1. The timeline -----
-const playhead = hiStage.querySelector(".playhead");
-const PLAYHEAD_START = 127;  // in drawing pixels: from 00s...
-const PLAYHEAD_END = 2391;   // ...to the blue end of the bar
-const PLAYHEAD_HALF = 29;    // half the playhead's width
-const RUN_TIME = 7000;       // one way, in milliseconds
-const RUN_PAUSE = 600;       // a short rest at each end
-
-function easeInOut(t) {
-  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-}
-
-function placePlayhead(x) {
-  playhead.style.left = "calc(" + (x - PLAYHEAD_HALF) + " * var(--hi-unit))";
-}
-
-function playTimeline() {
-  if (hiReduceMotion) return;
-  let isForward = true;
-  let runStart = performance.now();
-  let lastX = PLAYHEAD_START;
-
-  function frame(now) {
-    const t = Math.min(1, (now - runStart) / RUN_TIME);
-    const eased = easeInOut(t);
-    const x = isForward
-      ? PLAYHEAD_START + (PLAYHEAD_END - PLAYHEAD_START) * eased
-      : PLAYHEAD_END - (PLAYHEAD_END - PLAYHEAD_START) * eased;
-    placePlayhead(x);
-
-    // The things whose middle the playhead just crossed
-    const low = Math.min(lastX, x);
-    const high = Math.max(lastX, x);
-    hiPieces.forEach(function (piece) {
-      const middle = Number(piece.dataset.cx);
-      if (middle < low || middle > high) return;
-      piece.classList.remove("is-key");
-      void piece.offsetWidth; // starts the hop again
-      piece.classList.add("is-key");
-    });
-    lastX = x;
-
-    if (t < 1) {
-      requestAnimationFrame(frame);
-      return;
-    }
-    // At the end of a run: rest a moment, then turn around
-    setTimeout(function () {
-      isForward = !isForward;
-      runStart = performance.now();
-      requestAnimationFrame(frame);
-    }, RUN_PAUSE);
-  }
-  requestAnimationFrame(frame);
-}
-
-playTimeline();
-
-// ----- 2. Pointing at a thing makes it hop -----
+// ----- 2. Clicking or tapping a thing makes it hop -----
 hiPieces.forEach(function (piece) {
   const hop = piece.querySelector(".hop");
   if (!hop) return; // the portrait shows the photo instead
-  piece.addEventListener("pointerenter", function () {
-    if (!hiReduceMotion) hop.classList.add("is-hopping");
+  piece.addEventListener("click", function () {
+    if (hiReduceMotion) return;
+    hop.classList.remove("is-hopping");
+    void hop.offsetWidth; // a second click hops again
+    hop.classList.add("is-hopping");
   });
   hop.addEventListener("animationend", function () { hop.classList.remove("is-hopping"); });
 });
@@ -155,13 +99,13 @@ hiText.querySelectorAll(".hi-text-line, .phrase").forEach(function (holder) {
   });
 });
 
-// Letters near the mouse jump and take a color for a moment
-hiText.addEventListener("pointermove", function (event) {
+// Letters near the mouse (or a finger) jump and take a color for a moment
+function lightLettersNear(x, y) {
   if (hiReduceMotion) return;
   const reach = parseFloat(getComputedStyle(hiText).fontSize) * 0.8;
   textLetters.forEach(function (letter) {
     const box = letter.getBoundingClientRect();
-    const distance = Math.hypot(box.left + box.width / 2 - event.clientX, box.top + box.height / 2 - event.clientY);
+    const distance = Math.hypot(box.left + box.width / 2 - x, box.top + box.height / 2 - y);
     if (distance > reach) return;
     if (letter.classList.contains("is-lit")) {
       clearTimeout(letter.litTimer);
@@ -171,7 +115,16 @@ hiText.addEventListener("pointermove", function (event) {
     }
     letter.litTimer = setTimeout(function () { letter.classList.remove("is-lit"); }, 450);
   });
+}
+hiText.addEventListener("pointermove", function (event) {
+  if (event.pointerType === "mouse") lightLettersNear(event.clientX, event.clientY);
 });
+// A finger: a tap, and also dragging across the text (the page still scrolls as usual)
+function lightLettersUnderFinger(event) {
+  Array.from(event.touches).forEach(function (touch) { lightLettersNear(touch.clientX, touch.clientY); });
+}
+hiText.addEventListener("touchstart", lightLettersUnderFinger, { passive: true });
+hiText.addEventListener("touchmove", lightLettersUnderFinger, { passive: true });
 
 // The stars of a line turn while the mouse is on that line; every other star turns the other way.
 // When the mouse leaves, each star finishes its quarter turn softly and rests (a star looks the same every 90°).
