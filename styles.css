@@ -122,7 +122,7 @@
 
   /* Menu buttons on tablet and phone (see CLAUDE.md). Desktop keeps the values above. */
   --nav-tablet-top: 32;  --nav-tablet-height: 48;  --nav-tablet-text: 18;
-  --nav-phone-top: 16;   --nav-phone-height: 44;   --nav-phone-text: 16;
+  --nav-phone-top: 16;   --nav-phone-height: 44;   --nav-phone-text: 16;   --nav-phone-button-text: 14;
 
   /* Loading screen */
   --size-loader: clamp(23px, calc(40 * var(--home-unit)), 40px);
@@ -2606,7 +2606,7 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --hi-stage-bottom: calc(60 * var(--home-unit));
     --nav-top: calc(var(--nav-phone-top) * var(--home-unit));
     --nav-height: calc(var(--nav-phone-height) * var(--home-unit));
-    --size-nav: calc(var(--nav-phone-text) * var(--home-unit));
+    --size-nav: calc(var(--nav-phone-button-text) * var(--home-unit)); /* Figma (29.11): the buttons 14, "Hi" stays 16 */
     --size-logo: calc(var(--nav-phone-text) * var(--home-unit));
     --logo-left: calc(16 * var(--home-unit));
     --logo-width: calc(48 * var(--home-unit));
@@ -4111,4 +4111,43 @@ html.is-arriving::before {
     margin: 0;
     rotate: var(--prot);
   }
+}
+
+/* =========================================
+   The Hi page on a phone (Figma "hi - phone (29.11)"): a bigger drawing that reaches past the sides,
+   Facetune's label in its own place, and Adel's phone text (three short paragraphs) instead of the starred lines.
+   ========================================= */
+.hi-text-phone { display: none; }
+@media (max-width: 600px) {
+  .hi-main { overflow-x: clip; --hi-stage-top: calc(86 * var(--home-unit)); }
+  .hi-stage {
+    width: calc(495 * var(--home-unit));                      /* Figma: the drawing at 0.164 */
+    margin-left: calc(-51 * var(--home-unit));                /* its left edge at -35 */
+  }
+  .hi-stage > .hi-text { display: none; }
+  .hi-stage > .label[style*="--px"] {
+    left: calc(var(--px) * var(--hi-unit));
+    top: calc(var(--py) * var(--hi-unit));
+    width: calc(var(--pw) * var(--hi-unit));
+    height: calc(var(--ph) * var(--hi-unit));
+  }
+  .hi-stage > .label[style*="--px"] .label-block {
+    border-radius: calc(var(--pr) * var(--hi-unit));
+    font-size: calc(var(--plabel) * var(--hi-unit));
+  }
+  .hi-text-phone {
+    display: block;
+    width: calc(335 * var(--home-unit));
+    margin: calc(8 * var(--home-unit)) 0 0 calc(11 * var(--home-unit)); /* Figma: x 27 */
+    font-size: calc(15 * var(--home-unit));
+    font-weight: 600; /* SemiBold */
+    line-height: calc(18 * var(--home-unit));
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: var(--color-cream);
+  }
+  .hi-text-phone .hi-text-line { display: block; margin: 0; } /* Figma: the paragraphs follow each other with no gap */
+  .hi-text-phone .word { display: inline-block; white-space: nowrap; }
+  .hi-text-phone .ch { display: inline-block; white-space: pre; transition: color var(--speed-small) var(--ease-main); }
+  .hi-text-phone .ch.is-lit { color: var(--letter-color); animation: letter-hop var(--speed-letter-hop) var(--ease-letter-wave); }
 }

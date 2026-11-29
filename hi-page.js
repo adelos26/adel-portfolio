@@ -79,13 +79,14 @@ window.addEventListener("pointermove", function (event) {
 
 // ----- 4. The text -----
 const hiText = hiStage.querySelector(".hi-text");
+const hiTextPhone = document.querySelector(".hi-text-phone"); // the phone has its own text (about.html)
 const HOP_COLORS = ["--color-hi-pink", "--color-hi-orange", "--color-hi-yellow", "--color-hi-blue"].map(function (name) {
   return hiRoot.getPropertyValue(name).trim();
 });
 const textLetters = [];
 
 // Each word becomes letters that can jump; the stars stay as they are
-hiText.querySelectorAll(".hi-text-line, .phrase").forEach(function (holder) {
+document.querySelectorAll(".hi-text .hi-text-line, .hi-text .phrase, .hi-text-phone .hi-text-line").forEach(function (holder) {
   Array.from(holder.childNodes).forEach(function (node) {
     if (node.nodeType !== Node.TEXT_NODE) return;
     const pieces = document.createDocumentFragment();
@@ -113,9 +114,10 @@ hiText.querySelectorAll(".hi-text-line, .phrase").forEach(function (holder) {
 // Letters near the mouse (or a finger) jump and take a color for a moment
 function lightLettersNear(x, y) {
   if (hiReduceMotion) return;
-  const reach = parseFloat(getComputedStyle(hiText).fontSize) * 0.8;
   textLetters.forEach(function (letter) {
     const box = letter.getBoundingClientRect();
+    if (!box.width) return; // a hidden text (the other screen size)
+    const reach = box.height * 0.8;
     const distance = Math.hypot(box.left + box.width / 2 - x, box.top + box.height / 2 - y);
     if (distance > reach) return;
     if (letter.classList.contains("is-lit")) {
@@ -134,8 +136,11 @@ hiText.addEventListener("pointermove", function (event) {
 function lightLettersUnderFinger(event) {
   Array.from(event.touches).forEach(function (touch) { lightLettersNear(touch.clientX, touch.clientY); });
 }
-hiText.addEventListener("touchstart", lightLettersUnderFinger, { passive: true });
-hiText.addEventListener("touchmove", lightLettersUnderFinger, { passive: true });
+[hiText, hiTextPhone].forEach(function (text) {
+  if (!text) return;
+  text.addEventListener("touchstart", lightLettersUnderFinger, { passive: true });
+  text.addEventListener("touchmove", lightLettersUnderFinger, { passive: true });
+});
 
 // The stars of a line turn while the mouse is on that line; every other star turns the other way.
 // When the mouse leaves, each star finishes its quarter turn softly and rests (a star looks the same every 90°).
