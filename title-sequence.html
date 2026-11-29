@@ -73,13 +73,24 @@
 
     <!-- The film, the full width of the screen. Clicking plays it; the button in the corner opens it full screen. -->
     <div class="film-frame">
-      <div class="project-film" role="button" tabindex="0" aria-label="Play the film" data-cursor-label="Play">
+      <div class="project-film">
         <video src="videos/title-film.mp4" poster="images/projects/title-still-40.jpg" playsinline preload="metadata"></video>
-        <span class="film-play-button" aria-hidden="true">Play</span>
+        <!-- The player (project-film.js): a thin round Play / Pause in the middle,
+             and at the bottom a line of time with a dot, Play, sound, the time and full screen -->
+        <div class="film-controls">
+          <button class="film-big-button" type="button" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="film-icon" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+          <div class="film-bar">
+            <div class="film-timeline" role="slider" aria-label="Time in the film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="film-timeline-done"></span><span class="film-timeline-dot"></span></div>
+            <div class="film-bar-row">
+              <button class="film-small-button film-small-play" type="button" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="film-icon" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+              <button class="film-small-button film-sound" type="button" aria-label="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9z"/><path class="film-sound-waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+              <span class="film-time">0:00 / 0:00</span>
+              <span class="film-bar-space"></span>
+              <button class="film-small-button film-full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+            </div>
+          </div>
+        </div>
       </div>
-      <button class="film-fullscreen-button" type="button" data-cursor="grow">Full Screen</button>
-      <!-- Only in full screen: a small button to go back to the page (Esc does the same) -->
-      <button class="film-exit-button" type="button" aria-label="Exit full screen"><span>Close</span><span class="film-exit-key" aria-hidden="true">Esc</span></button>
     </div>
 
     <!-- The idea -->

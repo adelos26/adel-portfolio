@@ -1,9 +1,9 @@
 // Makes the letters of a big title move when the mouse is on it:
 // the title of the strip of shorts and "Hi I’m Adel" on the Hi page do a wave, one letter after another
 // (the wave always finishes, even if the mouse leaves in the middle).
-// The opening sentence on the home page is different: only the letters near the mouse jump, each in a color (see the end).
+// The opening sentence on the home page (and the Contact title) is different: only the letters near the mouse jump, each in a color (see the end).
 
-document.querySelectorAll(".statement, .shorts-title, .about-title").forEach(function (title) {
+document.querySelectorAll(".statement, .shorts-title, .about-title, .reach-title").forEach(function (title) {
   const lines = title.querySelectorAll(".statement-line");
   const letterElements = [];
 
@@ -50,8 +50,8 @@ document.querySelectorAll(".statement, .shorts-title, .about-title").forEach(fun
     });
   });
 
-  // The home sentence: the letters near the mouse jump and take a color for a moment (below)
-  if (title.classList.contains("statement")) {
+  // The home sentence and the Contact title: the letters near the mouse jump and take a color for a moment (below)
+  if (title.classList.contains("statement") || title.classList.contains("reach-title")) {
     setUpHops(title, letterElements);
     return;
   }

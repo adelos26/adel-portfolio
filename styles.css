@@ -224,6 +224,14 @@
   --project-details-gap: calc(31 * var(--home-unit)); /* between the title and Year / Role / Tools */
   --project-details-columns: calc(418 * var(--home-unit)) calc(358 * var(--home-unit)) 1fr; /* Figma: their middles */
   --project-film-corner: calc(24 * var(--home-unit));
+  /* The film's player (29.11.2026) */
+  --film-big-button: clamp(56px, 6.5vw, 96px);     /* the round Play / Pause in the middle */
+  --film-big-line: 2.5px;                          /* its thin circle */
+  --film-small-button: 26px;
+  --film-bar-padding: 32px 22px 14px;              /* the bottom bar: room above (for the shade), sides, below */
+  --color-film-track: rgba(254, 255, 222, 0.35);   /* cream, see-through: the time still to come */
+  --color-film-shade: rgba(0, 0, 0, 0.55);         /* the soft shade under the bar */
+  --color-film-button: rgba(0, 0, 0, 0.18);        /* inside the round button */
   --project-side: calc(91 * var(--home-unit));
   --project-section-gap: calc(47 * var(--home-unit)); /* between the sections (Figma) */
   --project-film-gap: calc(21 * var(--home-unit));    /* above and below the film (Figma) */
@@ -340,6 +348,7 @@
   --hi-smallest-width: calc(760 * var(--home-unit)); /* on a very short screen it doesn't get smaller than this (then it scrolls) */
   --hi-label-size: 59;     /* the labels' words, in drawing pixels */
   --hi-tick-size: 59;      /* 00s ... 20s */
+  --hi-hop-height: 28;     /* how high a thing hops when pointed at, in drawing pixels */
   --hi-text-size: 55;      /* the text under the drawing (Figma: Bold 55, small caps; now in Outfit) */
   --hi-text-line: 65;      /* its line height */
   --hi-star-size: 30;      /* the little stars between the phrases */
@@ -351,7 +360,6 @@
   --color-hi-yellow: var(--color-page-reach-out);   /* #ffca00: a star */
   --color-hi-pink: var(--color-page-home);          /* #ffa8db: stars */
   --color-hi-orange: var(--color-folder-orange);    /* #ff8000: stars */
-  --hi-hop-height: 28;     /* how high a thing hops when pointed at, in drawing pixels */
   --speed-hi-star-turn: 3s;   /* one turn of a star while the mouse is on its line */
   --speed-hi-twinkle: 3.2s;   /* the stars in the portrait's eyes */
   /* The portrait's grain: the same brown speckles as the creatures */
@@ -907,8 +915,8 @@ body {
 
 /* The home sentence: the letters near the mouse (or a finger) jump and take one of the site's colors,
    then settle back to cream (statement-wave.js adds "is-hopping" for a moment) */
-.statement .statement-letter { transition: color var(--speed-small) var(--ease-main); }
-.statement .statement-letter.is-hopping {
+:is(.statement, .reach-title) .statement-letter { transition: color var(--speed-small) var(--ease-main); }
+:is(.statement, .reach-title) .statement-letter.is-hopping {
   color: var(--hop-color);
   animation: letter-hop var(--speed-letter-hop) var(--ease-letter-wave);
 }
@@ -1049,7 +1057,7 @@ html.is-arriving::before { pointer-events: auto; }
   .about-title.is-waving .statement-letter,
   .project-next-title.is-waving .statement-letter,
   .statement.is-name-playing .statement-name-letter,
-  .statement .statement-letter.is-hopping,
+  :is(.statement, .reach-title) .statement-letter.is-hopping,
   .contact-folder.is-waving .folder-letter {
     animation: none;
     transition: none;
@@ -2298,10 +2306,11 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
   left: 0;
   width: 100%;
   margin: 0;
+  font-family: var(--font-title); /* Bricolage, like the home sentence (29.11.2026) */
   font-size: var(--size-reach-title);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 0.96;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-align: center;
   text-transform: uppercase;
   color: var(--color-cream);
@@ -3736,12 +3745,13 @@ html.is-arriving::before {
 
 }
 
+}
+
 /* Pointing at a thing: it hops and leans a little */
 .hi-stage .hop.is-hopping { animation: hi-hop var(--speed-letter-hop) var(--ease-letter-wave); }
 @keyframes hi-hop {
   0%, 100% { transform: translateY(0) rotate(0); }
   40% { transform: translateY(calc(var(--hi-hop-height) * var(--hi-unit) * -1)) rotate(-6deg); }
-}
 
 /* The portrait: drawn inline so its pupils can follow the mouse */
 .hi-stage .portrait { z-index: 1; }
@@ -3950,4 +3960,118 @@ html.is-arriving::before {
 
 @media (prefers-reduced-motion: reduce) {
   .archive-thing { transition: none; }
+}
+
+/* =========================================
+   Project pages: the film's player (project-film.js, 29.11.2026).
+   A thin round Play / Pause in the middle; at the bottom a line of time with a dot and small buttons.
+   While the film plays and the mouse rests, they fade away.
+   ========================================= */
+.film-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* clicks on the film itself reach the video */
+  transition: opacity var(--speed-small) var(--ease-main);
+}
+.film-controls button,
+.film-controls .film-timeline { pointer-events: auto; }
+.project-film.is-playing.is-resting .film-controls { opacity: 0; }
+.project-film.is-playing.is-resting { cursor: none; }
+
+.film-big-button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: var(--film-big-button);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: var(--film-big-line) solid var(--color-cream);
+  border-radius: 50%;
+  background-color: var(--color-film-button);
+  color: var(--color-cream);
+  cursor: pointer;
+  transition: scale var(--speed-small) var(--ease-main);
+}
+.film-big-button:hover { scale: 1.08; }
+.film-big-button svg { width: 42%; height: 42%; }
+/* While the film plays, the round button only shows while the mouse moves (with the bar) */
+.project-film.is-playing .film-big-button { opacity: 0; }
+.project-film.is-playing:not(.is-resting):hover .film-big-button { opacity: 1; }
+
+.film-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--film-bar-padding);
+  background: linear-gradient(to top, var(--color-film-shade), transparent);
+}
+.film-timeline { position: relative; height: 14px; cursor: pointer; }
+.film-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-film-track);
+}
+.film-timeline-done {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: var(--film-done, 0%);
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-cream);
+}
+.film-timeline-dot {
+  position: absolute;
+  top: 2px;
+  left: var(--film-done, 0%);
+  width: 10px;
+  height: 10px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background-color: var(--color-cream);
+  transition: scale var(--speed-small) var(--ease-main);
+}
+.film-timeline:hover .film-timeline-dot { scale: 1.4; }
+
+.film-bar-row { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+.film-bar-space { flex: 1; }
+.film-small-button {
+  display: grid;
+  place-items: center;
+  width: var(--film-small-button);
+  height: var(--film-small-button);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-cream);
+  cursor: pointer;
+}
+.film-small-button svg { width: 70%; height: 70%; }
+.project-film.is-muted .film-sound-waves { display: none; }
+.film-time {
+  font-size: 13px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-cream);
+}
+.film-big-button:focus-visible,
+.film-small-button:focus-visible,
+.film-timeline:focus-visible { outline: 2px solid var(--color-cream); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  :root { --film-bar-padding: 24px 12px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-controls,
+  .film-big-button,
+  .film-timeline-dot { transition: none; }
 }

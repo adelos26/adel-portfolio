@@ -1,130 +1,112 @@
-// The film at the top of a project page.
-// Clicking it plays or pauses it. With a mouse, the cursor shows "Play" (a cream rounded button),
-// and "Pause" (pink and wider) while the film plays. On touch screens the button sits on the film:
-// while the film plays it fades away after a moment, so it doesn't cover the film.
-// Keyboard focus shows the same word as the mouse.
-// The "Full Screen" button opens the film full screen, with the browser's own controls (pause, sound, time)
-// and a small "Close / Esc" button in the site's look to go back. It fades away while the film plays and
-// the mouse rests, and comes back when the mouse moves. (iPhone opens its own full-screen player instead.)
+// The film at the top of a project page, with the site's own player (29.11.2026):
+// a thin round Play / Pause in the middle, and at the bottom a line of time with a dot,
+// Play, sound, the time and full screen. (iPhone opens its own full-screen player.)
 
-// Pages with a film (the Virtual Wandering page has the game instead, see project-game.js)
-if (document.querySelector(".project-film video")) setUpFilm();
+// Pages with a film (on Virtual Wandering, the film shows on phones; computers get the game, see project-game.js)
+if (document.querySelector(".project-film .film-controls")) setUpFilm();
 
+// The player: a thin round Play / Pause in the middle, and at the bottom a line of time with a dot,
+// Play, sound, the time and full screen. While the film plays and the mouse rests, the buttons fade away.
 function setUpFilm() {
   const projectFilm = document.querySelector(".project-film");
+  const filmFrame = projectFilm.closest(".film-frame");
   const filmVideo = projectFilm.querySelector("video");
-  const filmButton = projectFilm.querySelector(".film-play-button");
-  const fullScreenButton = document.querySelector(".film-fullscreen-button");
-  const filmFrame = document.querySelector(".film-frame");
-  const exitButton = document.querySelector(".film-exit-button");
-
-  const HIDE_BUTTON_AFTER = 1500; // milliseconds the "Pause" button stays on a playing film
-  let hideButtonTimer = null;
-
-  function filmIsPlaying() {
-    return !filmVideo.paused;
-  }
+  const bigButton = projectFilm.querySelector(".film-big-button");
+  const smallPlay = projectFilm.querySelector(".film-small-play");
+  const soundButton = projectFilm.querySelector(".film-sound");
+  const fullButton = projectFilm.querySelector(".film-full");
+  const timeline = projectFilm.querySelector(".film-timeline");
+  const timeText = projectFilm.querySelector(".film-time");
+  const icons = projectFilm.querySelectorAll(".film-icon");
+  const PLAY_ICON = "M8 5v14l11-7z";
+  const PAUSE_ICON = "M7 5h4v14H7zM13 5h4v14h-4z";
+  const REST_AFTER = 1800; // milliseconds without moving the mouse before the buttons fade, while the film plays
+  let restTimer = null;
 
   function toggleFilm() {
-    if (filmIsPlaying()) filmVideo.pause();
-    else filmVideo.play();
+    if (filmVideo.paused) filmVideo.play();
+    else filmVideo.pause();
   }
 
-  // Keeps the word and the color in step with the film
-  function updateFilmState() {
-    const word = filmIsPlaying() ? "Pause" : "Play";
-    projectFilm.classList.toggle("is-playing", filmIsPlaying());
-    projectFilm.setAttribute("aria-label", word + " the film");
-    filmButton.textContent = word;
-
-    // The button shows, and while the film plays it fades away after a moment
-    projectFilm.classList.remove("is-button-hidden");
-    clearTimeout(hideButtonTimer);
-    if (filmIsPlaying()) {
-      hideButtonTimer = setTimeout(function () {
-        projectFilm.classList.add("is-button-hidden");
-      }, HIDE_BUTTON_AFTER);
-    }
-
-    if (projectFilm.matches(":hover, :focus-visible")) {
-      siteCursor.showLabel(word);
-      siteCursor.setPlaying(filmIsPlaying());
-    }
+  // Play turns into Pause while the film plays
+  function drawState() {
+    const playing = !filmVideo.paused;
+    projectFilm.classList.toggle("is-playing", playing);
+    icons.forEach(function (icon) { icon.setAttribute("d", playing ? PAUSE_ICON : PLAY_ICON); });
+    [bigButton, smallPlay].forEach(function (button) { button.setAttribute("aria-label", (playing ? "Pause" : "Play") + " the film"); });
+    wake();
   }
 
-  projectFilm.addEventListener("click", function () {
-    if (filmFrame.classList.contains("is-full")) return; // in full screen the browser's controls play and pause
-    toggleFilm();
+  // The time, as minutes:seconds
+  function asTime(seconds) {
+    const whole = Math.floor(seconds || 0);
+    return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+  }
+  function drawTime() {
+    const share = filmVideo.duration ? filmVideo.currentTime / filmVideo.duration : 0;
+    projectFilm.style.setProperty("--film-done", (share * 100).toFixed(2) + "%");
+    timeline.setAttribute("aria-valuenow", Math.round(share * 100));
+    timeText.textContent = asTime(filmVideo.currentTime) + " / " + asTime(filmVideo.duration);
+  }
+
+  // The buttons show, and while the film plays they fade after a moment without moving the mouse
+  function wake() {
+    projectFilm.classList.remove("is-resting");
+    clearTimeout(restTimer);
+    if (!filmVideo.paused) restTimer = setTimeout(function () { projectFilm.classList.add("is-resting"); }, REST_AFTER);
+  }
+
+  bigButton.addEventListener("click", toggleFilm);
+  smallPlay.addEventListener("click", toggleFilm);
+  filmVideo.addEventListener("click", toggleFilm);
+  filmVideo.addEventListener("play", drawState);
+  filmVideo.addEventListener("pause", drawState);
+  filmVideo.addEventListener("timeupdate", drawTime);
+  filmVideo.addEventListener("loadedmetadata", drawTime);
+  projectFilm.addEventListener("pointermove", wake);
+  projectFilm.addEventListener("focusin", wake);
+
+  // The line of time: click or drag to jump; the arrow keys move 5 seconds
+  let isDragging = false;
+  function jumpTo(event) {
+    const box = timeline.getBoundingClientRect();
+    const share = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));
+    if (filmVideo.duration) filmVideo.currentTime = share * filmVideo.duration;
+  }
+  timeline.addEventListener("pointerdown", function (event) {
+    isDragging = true;
+    timeline.setPointerCapture(event.pointerId);
+    jumpTo(event);
   });
-  projectFilm.addEventListener("keydown", function (event) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      toggleFilm();
-    }
+  timeline.addEventListener("pointermove", function (event) { if (isDragging) jumpTo(event); });
+  timeline.addEventListener("pointerup", function () { isDragging = false; });
+  timeline.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowRight") filmVideo.currentTime += 5;
+    if (event.key === "ArrowLeft") filmVideo.currentTime -= 5;
   });
 
-  filmVideo.addEventListener("play", updateFilmState);
-  filmVideo.addEventListener("pause", updateFilmState);
-
-  projectFilm.addEventListener("pointerenter", function () {
-    siteCursor.showLabel(filmIsPlaying() ? "Pause" : "Play");
-    siteCursor.setPlaying(filmIsPlaying());
+  // Sound on and off
+  soundButton.addEventListener("click", function () {
+    filmVideo.muted = !filmVideo.muted;
+    projectFilm.classList.toggle("is-muted", filmVideo.muted);
+    soundButton.setAttribute("aria-label", filmVideo.muted ? "Sound on" : "Sound off");
   });
-  projectFilm.addEventListener("pointerleave", function () { siteCursor.hideLabel(); });
 
-  projectFilm.addEventListener("focus", function () {
-    if (!projectFilm.matches(":focus-visible")) return;
-    siteCursor.moveTo(projectFilm);
-    siteCursor.showLabel(filmIsPlaying() ? "Pause" : "Play");
-    siteCursor.setPlaying(filmIsPlaying());
-  });
-  projectFilm.addEventListener("blur", siteCursor.leave);
-
-  // ----- Full screen -----
-  // The whole frame goes full screen (not only the video), so the "Close" button can be shown on top of the film
-  const HIDE_EXIT_AFTER = 2000; // milliseconds without moving the mouse before "Close" fades, while the film plays
-  let hideExitTimer = null;
-
-  function openFullScreen() {
-    if (filmFrame.requestFullscreen) {
+  // Full screen: the whole frame (with the player), or the iPhone's own player; the same button, or Esc, comes back
+  fullButton.addEventListener("click", function () {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(function () {});
+    } else if (filmFrame.requestFullscreen) {
       filmFrame.requestFullscreen().catch(function () {}); // if the browser refuses, the film simply plays on the page
+      if (filmVideo.paused) filmVideo.play();
     } else if (filmVideo.webkitEnterFullscreen) {
-      filmVideo.webkitEnterFullscreen(); // iPhone: its own player
+      filmVideo.webkitEnterFullscreen();
     }
-    if (!filmIsPlaying()) filmVideo.play();
-  }
-
-  function closeFullScreen() {
-    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
-  }
-
-  // "Close" shows, and while the film plays it fades away after a moment without moving the mouse
-  function showExitButton() {
-    filmFrame.classList.remove("is-resting");
-    clearTimeout(hideExitTimer);
-    if (filmIsPlaying()) {
-      hideExitTimer = setTimeout(function () { filmFrame.classList.add("is-resting"); }, HIDE_EXIT_AFTER);
-    }
-  }
-
-  // In full screen the film gets the browser's controls and the "Close" button; back on the page it doesn't
-  function onFullScreenChange() {
-    const isFull = document.fullscreenElement === filmFrame;
-    filmFrame.classList.toggle("is-full", isFull);
-    filmVideo.controls = isFull;
-    if (isFull) showExitButton();
-    else { clearTimeout(hideExitTimer); filmFrame.classList.remove("is-resting"); }
-  }
-
-  // The browser's own full-screen button is left out: "Close" and Esc take its place
-  filmVideo.setAttribute("controlslist", "nofullscreen");
-  fullScreenButton.addEventListener("click", openFullScreen);
-  exitButton.addEventListener("click", closeFullScreen);
-  document.addEventListener("fullscreenchange", onFullScreenChange);
-  filmFrame.addEventListener("pointermove", function () { if (filmFrame.classList.contains("is-full")) showExitButton(); });
-  filmVideo.addEventListener("play", function () { if (filmFrame.classList.contains("is-full")) showExitButton(); });
-  filmVideo.addEventListener("pause", function () { if (filmFrame.classList.contains("is-full")) showExitButton(); });
-  filmVideo.addEventListener("webkitendfullscreen", function () { filmVideo.controls = false; }); // iPhone
+  });
+  document.addEventListener("fullscreenchange", function () {
+    filmFrame.classList.toggle("is-full", document.fullscreenElement === filmFrame);
+    fullButton.setAttribute("aria-label", document.fullscreenElement ? "Exit full screen" : "Full screen");
+  });
 }
 
 // ----- Opening the page: the title rises, then the film rises out of a mask (styles.css) -----
