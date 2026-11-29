@@ -1,6 +1,6 @@
 // The Hi page: Adel's drawing comes alive.
 // 1. (The timeline was removed, 29.11.2026.)
-// 2. Clicking a thing (or tapping it on a phone) plays its own little animation.
+// 2. Pointing at a thing with the mouse (or tapping it on a phone) plays its own little animation.
 // 3. The portrait: its eyes follow the mouse (sideways only), and on the round picture itself
 //    the real photo opens in a circle from the mouse (a tap on a phone).
 // 4. The text: letters near the mouse jump and take a color, like the home page,
@@ -11,7 +11,7 @@ const hiReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").mat
 const hiPieces = Array.from(hiStage.querySelectorAll(".piece"));
 const hiRoot = getComputedStyle(document.documentElement);
 
-// ----- 2. Clicking or tapping a thing plays its own little animation (styles.css: "Set A"; Set B is kept as another option) -----
+// ----- 2. Pointing at a thing (or tapping it on a phone) plays its own little animation (styles.css: "Set A"; Set B is kept as another option) -----
 const THING_ANIMATIONS = {
   A: { glasses: "hi-glasses-peek", cursor: "hi-cursor-click", hourglass: "hi-hourglass-turn", key: "hi-key-press", icon: "hi-icon-jelly",
        award: "hi-award-swing", facetune: "hi-label-pulse", cv: "hi-cv-shake", bezalel: "hi-label-bounce" },
@@ -22,13 +22,16 @@ let animationSet = "A";
 hiPieces.forEach(function (piece) {
   const hop = piece.querySelector(".hop");
   if (!hop) return; // the portrait shows the photo instead
-  piece.addEventListener("click", function () {
+  function play() {
     if (hiReduceMotion) return;
     hop.style.setProperty("--thing-animation", THING_ANIMATIONS[animationSet][piece.dataset.thing] || "hi-icon-jelly");
     hop.classList.remove("is-playing");
-    void hop.offsetWidth; // a second click plays it again
+    void hop.offsetWidth; // plays again from the start
     hop.classList.add("is-playing");
-  });
+  }
+  // The mouse: when it comes onto the thing. A finger (no hover on a phone): a tap.
+  piece.addEventListener("pointerenter", function (event) { if (event.pointerType === "mouse") play(); });
+  piece.addEventListener("click", function (event) { if (event.pointerType !== "mouse") play(); });
   hop.addEventListener("animationend", function () { hop.classList.remove("is-playing"); });
 });
 
