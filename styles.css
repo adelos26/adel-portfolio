@@ -2606,7 +2606,8 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --hi-stage-bottom: calc(60 * var(--home-unit));
     --nav-top: calc(var(--nav-phone-top) * var(--home-unit));
     --nav-height: calc(var(--nav-phone-height) * var(--home-unit));
-    --size-nav: calc(var(--nav-phone-button-text) * var(--home-unit)); /* Figma (29.11): the buttons 14, "Hi" stays 16 */
+    --size-nav: calc(var(--nav-phone-button-text) * var(--home-unit));
+    --size-loader: calc(26 * var(--home-unit)); /* the loading and page-change phrases: the longest one fits (30.11.2026) */ /* Figma (29.11): the buttons 14, "Hi" stays 16 */
     --size-logo: calc(var(--nav-phone-text) * var(--home-unit));
     --logo-left: calc(16 * var(--home-unit));
     --logo-width: calc(48 * var(--home-unit));
