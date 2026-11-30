@@ -223,7 +223,6 @@
   --size-project-title: calc(96 * var(--home-unit)); /* Figma: Bricolage Grotesque ExtraBold 96 */
   --project-title-spacing: 0.115em;              /* Figma: 11 at 96 */
   --project-details-gap: calc(31 * var(--home-unit)); /* between the title and Year / Role / Tools */
-  --project-details-columns: calc(418 * var(--home-unit)) calc(358 * var(--home-unit)) 1fr; /* Figma: their middles */
   --project-film-corner: calc(24 * var(--home-unit));
   /* The film's player (29.11.2026) */
   --film-big-button: clamp(56px, 6.5vw, 96px);     /* the round Play / Pause in the middle */
@@ -348,7 +347,8 @@
   --hi-fit-bottom: calc(40 * var(--home-unit));     /* computer: room under the text, when the drawing fits the screen */
   --hi-smallest-width: calc(760 * var(--home-unit)); /* on a very short screen it doesn't get smaller than this (then it scrolls) */
   --hi-label-size: 59;     /* the labels' words, in drawing pixels (Figma: Outfit Bold 59) */
-  --color-details-line: rgba(254, 255, 222, 0.25); /* the thin lines of Year / Role / Tools on a phone */
+  --color-details-line: rgba(254, 255, 222, 0.25); /* the thin lines of Year / Role / Tools */
+  --project-details-row: calc(12 * var(--home-unit)); /* room above and below each of them */
   --color-hi-cv-text: #7c2e5c;        /* Figma 29.11: "Get My CV!" on pink */
   --color-hi-facetune: #005cff;       /* "Currently At Facetune" */
   --color-hi-honors-text: #841a00;    /* "Honors Student" on red */
@@ -1627,17 +1627,26 @@ html.is-arriving::before { pointer-events: auto; }
 
 /* Year / Role / Tools: under the title, each in the middle of its column */
 .project-head { gap: var(--project-details-gap); }
-.project-details { text-align: center; }
+/* Year / Role / Tools as a list, across the page: the label on the left, the value on the right, thin lines between (30.11.2026) */
+.project-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  text-align: left;
+}
+.project-details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--project-grid-gap);
+  padding-block: var(--project-details-row);
+  border-top: 1px solid var(--color-details-line);
+}
+.project-details > div:last-child { border-bottom: 1px solid var(--color-details-line); }
+.project-details dd { text-align: right; }
 .project-details dd { margin: 0; font-weight: 300; /* Light */ }
 .project-details .project-label { font-weight: 700; /* Bold */ }
 
-.project-details {
-  display: grid;
-  grid-template-columns: var(--project-details-columns);
-  margin: 0;
-  row-gap: var(--project-head-gap); /* more than three details wrap to a second row */
-  column-gap: var(--project-grid-gap); /* long details (on a phone) don't touch the next one */
-}
+.project-details { margin: 0; }
 
 .project-label {
   margin: 0;
@@ -2517,7 +2526,6 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --project-top: calc(96 * var(--home-unit));
     --size-project-title: calc(64 * var(--home-unit));
     --project-details-gap: calc(20 * var(--home-unit));
-    --project-details-columns: repeat(3, minmax(0, 1fr));
     --project-label-column: calc(150 * var(--home-unit));
     --project-film-corner: calc(20 * var(--home-unit));
     --project-side: calc(40 * var(--home-unit));
@@ -2651,7 +2659,6 @@ html:has(.game-page) { overflow: hidden; scrollbar-gutter: auto; } /* no room ke
     --project-details-gap: calc(16 * var(--home-unit));
     --project-film-corner: calc(14 * var(--home-unit));
     --project-film-width: calc(335 * var(--home-unit));  /* Figma phone (29.11): centered */
-    --project-details-columns: calc(101 * var(--home-unit)) calc(101 * var(--home-unit)) 1fr;
     --project-block-gap: calc(3 * var(--home-unit));     /* a section title, then its text right under it */
     --project-next-gap: calc(11 * var(--home-unit));
     --size-body-phone: calc(14 * var(--home-unit));      /* Figma phone: the text 14, a line every 24 */
@@ -4098,17 +4105,7 @@ html.is-arriving::before {
 @media (max-width: 600px) {
   .project-block { gap: var(--project-block-gap); }
   .project-next { gap: var(--project-next-gap); }
-  /* Year / Role / Tools as a list: the label on the left, the value on the right, thin lines between (30.11.2026) */
-  .project-details { display: flex; flex-direction: column; gap: 0; text-align: left; }
-  .project-details > div {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--project-grid-gap);
-    padding-block: calc(9 * var(--home-unit));
-    border-top: 1px solid var(--color-details-line);
-  }
-  .project-details > div:last-child { border-bottom: 1px solid var(--color-details-line); }
-  .project-details dd { text-align: right; }
+  :root { --project-details-row: calc(9 * var(--home-unit)); }
   .project-body { font-size: var(--size-body-phone); line-height: var(--body-line-phone); }
 
   /* Archive: each work in its place from Figma ("archive - phone (29.11)"), in pixels of the 390 frame */
