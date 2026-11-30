@@ -348,6 +348,7 @@
   --hi-fit-bottom: calc(40 * var(--home-unit));     /* computer: room under the text, when the drawing fits the screen */
   --hi-smallest-width: calc(760 * var(--home-unit)); /* on a very short screen it doesn't get smaller than this (then it scrolls) */
   --hi-label-size: 59;     /* the labels' words, in drawing pixels (Figma: Outfit Bold 59) */
+  --color-details-line: rgba(254, 255, 222, 0.25); /* the thin lines of Year / Role / Tools on a phone */
   --color-hi-cv-text: #7c2e5c;        /* Figma 29.11: "Get My CV!" on pink */
   --color-hi-facetune: #005cff;       /* "Currently At Facetune" */
   --color-hi-honors-text: #841a00;    /* "Honors Student" on red */
@@ -4097,7 +4098,17 @@ html.is-arriving::before {
 @media (max-width: 600px) {
   .project-block { gap: var(--project-block-gap); }
   .project-next { gap: var(--project-next-gap); }
-  .project-details { column-gap: 0; }
+  /* Year / Role / Tools as a list: the label on the left, the value on the right, thin lines between (30.11.2026) */
+  .project-details { display: flex; flex-direction: column; gap: 0; text-align: left; }
+  .project-details > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--project-grid-gap);
+    padding-block: calc(9 * var(--home-unit));
+    border-top: 1px solid var(--color-details-line);
+  }
+  .project-details > div:last-child { border-bottom: 1px solid var(--color-details-line); }
+  .project-details dd { text-align: right; }
   .project-body { font-size: var(--size-body-phone); line-height: var(--body-line-phone); }
 
   /* Archive: each work in its place from Figma ("archive - phone (29.11)"), in pixels of the 390 frame */
