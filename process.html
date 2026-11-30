@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adel Fitoussi · Process</title>
+
+  <!-- The loading screen shows only on the first page of a visit -->
+  <script>
+    try {
+      if (sessionStorage.getItem("seen-loader")) document.documentElement.classList.add("no-loader");
+      else document.documentElement.classList.add("is-loading");
+      // Arriving through the menu: start covered right away, before anything is drawn,
+      // in the color the last page chose for the page change (nav-buttons.js)
+      if (sessionStorage.getItem("arriving") === "yes") {
+        document.documentElement.classList.add("is-arriving");
+        const transitionColor = sessionStorage.getItem("transition-color");
+        if (transitionColor) document.documentElement.style.setProperty("--color-transition", transitionColor);
+      }
+    } catch (error) {
+      document.documentElement.classList.add("is-loading");
+    }
+  </script>
+
+  <!-- Stand-in font, for computers that don't have Ratzif22 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Outfit:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <!-- The site icon on the browser tab, and on a phone's home screen -->
+  <link rel="icon" href="images/icon/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/icon/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/icon/apple-touch-icon.png">
+</head>
+<body class="process-page has-site-cursor">
+
+  <!-- Loading screen: "loading..." with the menu's hover animation -->
+  <div class="loader" role="status" aria-label="loading"><div class="loader-button" aria-hidden="true"></div></div>
+
+  <!-- The menu. The sizes and places of these buttons are fixed (see CLAUDE.md).
+       --left and --width are in Figma pixels: desktop, then tablet, then phone. -->
+  <header>
+    <!-- On hover the box opens and shows the rest of the sentence -->
+    <a class="nav-logo" href="about.html" aria-label="Hi I’m Adel"><span aria-hidden="true"><span class="logo-letter" style="--letter: 0">H</span><span class="logo-letter" style="--letter: 1">i</span><span class="nav-logo-more"><span class="logo-letter" style="--letter: 2"> </span><span class="logo-letter" style="--letter: 3">I</span><span class="logo-letter" style="--letter: 4">’</span><span class="logo-letter" style="--letter: 5">m</span><span class="logo-letter" style="--letter: 6"> </span><span class="logo-letter" style="--letter: 7">A</span><span class="logo-letter" style="--letter: 8">d</span><span class="logo-letter" style="--letter: 9">e</span><span class="logo-letter" style="--letter: 10">l</span></span></span></a>
+    <nav>
+      <a class="nav-button" style="--left: 518.5; --width: 135; --left-tablet: 221; --width-tablet: 120; --left-phone: 158; --width-phone: 64; --order: 0; --page-color: var(--color-page-home)" href="index.html" aria-label="Home">
+        <span class="nav-button-letters" aria-hidden="true"><span class="nav-letter" style="--letter: 0">H</span><span class="nav-letter" style="--letter: 1">o</span><span class="nav-letter" style="--letter: 2">m</span><span class="nav-letter" style="--letter: 3">e</span></span>
+      </a>
+      <a class="nav-button" style="--left: 669.5; --width: 135; --left-tablet: 357; --width-tablet: 120; --left-phone: 226; --width-phone: 74; --order: 1; --page-color: var(--color-page-projects)" href="projects.html" aria-label="Projects">
+        <span class="nav-button-letters" aria-hidden="true"><span class="nav-letter" style="--letter: 0">P</span><span class="nav-letter" style="--letter: 1">r</span><span class="nav-letter" style="--letter: 2">o</span><span class="nav-letter" style="--letter: 3">j</span><span class="nav-letter" style="--letter: 4">e</span><span class="nav-letter" style="--letter: 5">c</span><span class="nav-letter" style="--letter: 6">t</span><span class="nav-letter" style="--letter: 7">s</span></span>
+      </a>
+      <a class="nav-button" style="--left: 820.5; --width: 135; --left-tablet: 493; --width-tablet: 120; --left-phone: 304; --width-phone: 70; --order: 2; --page-color: var(--color-page-reach-out)" href="reach-out.html" aria-label="Contact">
+        <span class="nav-button-letters" aria-hidden="true"><span class="nav-letter" style="--letter: 0">C</span><span class="nav-letter" style="--letter: 1">o</span><span class="nav-letter" style="--letter: 2">n</span><span class="nav-letter" style="--letter: 3">t</span><span class="nav-letter" style="--letter: 4">a</span><span class="nav-letter" style="--letter: 5">c</span><span class="nav-letter" style="--letter: 6">t</span></span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="process-main">
+    <h1 class="process-title">Process</h1>
+    <p class="project-body process-intro">How this site grew, from a coming-soon page with two eyes to the site you are on now. These are the big changes along the way, and every picture shows the site as it really looked that day.</p>
+
+    <!-- One entry per big change, oldest first. To add one: copy an <li>, and put its pictures in images/process.
+         A picture of the site on a phone gets class "is-phone", and its gallery gets "has-phone". -->
+    <ol class="process-timeline">
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-10-20">20.10.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">Coming soon</h2>
+          <p class="project-body process-text">The first page online: a blue screen, my name, two big cream eyes and “Coming sooooon”. The same day the pupils started to follow the mouse (and taps on a phone), and the letters tilted when touched.</p>
+          <div class="process-gallery has-phone">
+          <figure class="process-shot">
+            <img src="images/process/01-coming-soon.jpg" width="1200" height="750" alt="The coming-soon page on a computer, 20.10.2026" loading="lazy">
+            <figcaption>The coming-soon page on a computer</figcaption>
+          </figure>
+          <figure class="process-shot is-phone">
+            <img src="images/process/01-coming-soon-phone.jpg" width="390" height="844" alt="On a phone, 20.10.2026" loading="lazy">
+            <figcaption>On a phone</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-10-24">24.10.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">Black and blue</h2>
+          <p class="project-body process-text">A new look for the same page: a black background, blue letters and the cream eyes. My name moved under the eyes, with links to Phone, E-Mail, LinkedIn and Instagram. A click makes the eyes blink, and the mouse became a custom cursor.</p>
+          <div class="process-gallery is-single">
+          <figure class="process-shot">
+            <img src="images/process/02-black-and-blue.jpg" width="1200" height="750" alt="Black and blue, with the contact links, 24.10.2026" loading="lazy">
+            <figcaption>Black and blue, with the contact links</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-04">04.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">A real home page</h2>
+          <p class="project-body process-text">The coming-soon page made way for a home page: a menu (Hi, Home, Projects, Reach Out) and a big sentence about me that is written onto the screen. Moving between pages now plays a transition, with colored columns that rise and cover the screen. From here on, the menu buttons kept their size and place.</p>
+          <div class="process-gallery is-single">
+          <figure class="process-shot">
+            <img src="images/process/03-first-home.jpg" width="1200" height="750" alt="The first home page, while its sentence is being written, 04.11.2026" loading="lazy">
+            <figcaption>The first home page, while its sentence is being written</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-05">05.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">Pages, a character and motion</h2>
+          <p class="project-body process-text">In one step the site grew to five pages. The home page got the red character, whose eyes follow the mouse. Projects became a list of names, Reach Out became colored folders with my contact details, and the Hi page got its first draft.</p>
+          <div class="process-gallery">
+          <figure class="process-shot">
+            <img src="images/process/04-red-character.jpg" width="1200" height="750" alt="Home, with the red character, 05.11.2026" loading="lazy">
+            <figcaption>Home, with the red character</figcaption>
+          </figure>
+          <figure class="process-shot">
+            <img src="images/process/04-projects-list.jpg" width="1200" height="750" alt="Projects as a list of names, 05.11.2026" loading="lazy">
+            <figcaption>Projects as a list of names</figcaption>
+          </figure>
+          <figure class="process-shot">
+            <img src="images/process/04-reach-out-folders.jpg" width="1200" height="750" alt="Reach Out as folders, 05.11.2026" loading="lazy">
+            <figcaption>Reach Out as folders</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-07">07–09.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">Project pages and a style guide</h2>
+          <p class="project-body process-text">Every project got its own page: the title, Year / Role / Tools, the film, and texts about the idea and the process. Op-Doc came first, then Title Sequence, Virtual Wandering and The Siren’s Song. A style guide page gathered the colors and type from styles.css, so every page uses the same body text and section titles.</p>
+          <div class="process-gallery">
+          <figure class="process-shot">
+            <img src="images/process/05-project-page.jpg" width="1200" height="750" alt="The Op-Doc project page, 07–09.11.2026" loading="lazy">
+            <figcaption>The Op-Doc project page</figcaption>
+          </figure>
+          <figure class="process-shot">
+            <img src="images/process/05-style-guide.jpg" width="1200" height="750" alt="The style guide, 07–09.11.2026" loading="lazy">
+            <figcaption>The style guide</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-13">13–14.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">The home page comes alive</h2>
+          <p class="project-body process-text">A strip of short animations moved along the home page and opened full screen, like stories. The red character became livelier, with a springy jump when a menu button is hovered. The Hi page got my photo and tool icons, and the site got a 404 page and its own icon: the pink eye.</p>
+          <div class="process-gallery">
+          <figure class="process-shot">
+            <img src="images/process/06-shorts-strip.jpg" width="1200" height="750" alt="Home, with the strip of shorts, 13–14.11.2026" loading="lazy">
+            <figcaption>Home, with the strip of shorts</figcaption>
+          </figure>
+          <figure class="process-shot">
+            <img src="images/process/06-hi-photo.jpg" width="1200" height="750" alt="Hi, with my photo and tool icons, 13–14.11.2026" loading="lazy">
+            <figcaption>Hi, with my photo and tool icons</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-16">16.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">Notes from my lecturers</h2>
+          <p class="project-body process-text">After feedback from my lecturers, the home strip went back to showing the four main projects, and the menu buttons became the same width. Op-Doc was renamed I Am a Tall Woman and Title Sequence became CMYK. The color palettes stopped moving by themselves and open only under the mouse.</p>
+          <div class="process-gallery">
+          <figure class="process-shot">
+            <img src="images/process/07-lecturer-home.jpg" width="1200" height="750" alt="Home, with the projects strip, 16.11.2026" loading="lazy">
+            <figcaption>Home, with the projects strip</figcaption>
+          </figure>
+          <figure class="process-shot">
+            <img src="images/process/07-tall-woman.jpg" width="1200" height="750" alt="I Am a Tall Woman, with its new picture, 16.11.2026" loading="lazy">
+            <figcaption>I Am a Tall Woman, with its new picture</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-20">20.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">A new bio, and reading on a phone</h2>
+          <p class="project-body process-text">The Hi page got a new bio and CV sheets, and the tool icons left. On phones the films play in a window and the text never gets smaller than 15 pixels, so everything is easy to read.</p>
+          <div class="process-gallery has-phone">
+          <figure class="process-shot">
+            <img src="images/process/08-hi-bio.jpg" width="1200" height="750" alt="Hi, with the new bio, 20.11.2026" loading="lazy">
+            <figcaption>Hi, with the new bio</figcaption>
+          </figure>
+          <figure class="process-shot is-phone">
+            <img src="images/process/08-hi-bio-phone.jpg" width="390" height="844" alt="The same page on a phone, 20.11.2026" loading="lazy">
+            <figcaption>The same page on a phone</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-23">23.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">The blue creature</h2>
+          <p class="project-body process-text">Reach Out got its own character: a blue creature peeking out from behind the folders. On the home page my name joined the sentence, with a big, slow wave of color when the mouse passes over it.</p>
+          <div class="process-gallery is-single">
+          <figure class="process-shot">
+            <img src="images/process/09-blue-creature.jpg" width="1200" height="750" alt="Reach Out, with the blue creature, 23.11.2026" loading="lazy">
+            <figcaption>Reach Out, with the blue creature</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-28">28.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">Virtual Wandering, playable</h2>
+          <p class="project-body process-text">Instead of only a film, the Virtual Wandering game now plays right inside the site, with a short “how to wander” before Play, and its objects can be turned around in 3D. On phones and tablets the film plays instead.</p>
+          <div class="process-gallery is-single">
+          <figure class="process-shot">
+            <img src="images/process/10-game.jpg" width="1200" height="750" alt="The game, ready to play, 28.11.2026" loading="lazy">
+            <figcaption>The game, ready to play</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-28">28.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">The Hi drawing</h2>
+          <p class="project-body process-text">The Hi page became one big drawing: me in the middle, with my tools, keys and labels around me, over an animation timeline. The home page got a new three-line sentence and a second strip of small works.</p>
+          <div class="process-gallery">
+          <figure class="process-shot">
+            <img src="images/process/11-hi-drawing.jpg" width="1200" height="750" alt="Hi as a drawing with a timeline, 28.11.2026" loading="lazy">
+            <figcaption>Hi as a drawing with a timeline</figcaption>
+          </figure>
+          <figure class="process-shot">
+            <img src="images/process/11-two-strips.jpg" width="1200" height="750" alt="Home, with two strips, 28.11.2026" loading="lazy">
+            <figcaption>Home, with two strips</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-29">29.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">A new look</h2>
+          <p class="project-body process-text">A redesign of the whole site: the Outfit and Bricolage Grotesque fonts, round menu buttons, centered project titles and a new film player. A new Archive page gathers small works as a collage, and the Hi page and the phone layouts were rebuilt.</p>
+          <div class="process-gallery">
+          <figure class="process-shot">
+            <img src="images/process/12-new-look-home.jpg" width="1200" height="750" alt="Home in the new fonts, 29.11.2026" loading="lazy">
+            <figcaption>Home in the new fonts</figcaption>
+          </figure>
+          <figure class="process-shot">
+            <img src="images/process/12-archive.jpg" width="1200" height="750" alt="The Archive collage, 29.11.2026" loading="lazy">
+            <figcaption>The Archive collage</figcaption>
+          </figure>
+          <figure class="process-shot">
+            <img src="images/process/12-new-project-page.jpg" width="1200" height="750" alt="A project page with a centered title, 29.11.2026" loading="lazy">
+            <figcaption>A project page with a centered title</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="process-entry">
+        <time class="process-date" datetime="2026-11-30">30.11.2026</time>
+        <div class="process-entry-content">
+          <h2 class="process-entry-title">Final touches</h2>
+          <p class="project-body process-text">The menu went back to three buttons: Home, Projects and Contact. On every project page, Year / Role / Tools became a list as wide as the film, with thin lines between the rows.</p>
+          <div class="process-gallery has-phone">
+          <figure class="process-shot">
+            <img src="images/process/13-details-list.jpg" width="1200" height="750" alt="Year / Role / Tools as a list, 30.11.2026" loading="lazy">
+            <figcaption>Year / Role / Tools as a list</figcaption>
+          </figure>
+          <figure class="process-shot is-phone">
+            <img src="images/process/13-details-list-phone.jpg" width="390" height="844" alt="The same on a phone, 30.11.2026" loading="lazy">
+            <figcaption>The same on a phone</figcaption>
+          </figure>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </main>
+
+
+  <!-- The custom cursor (computer only) -->
+  <div class="site-cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
+  <!-- Entries appear while scrolling -->
+  <script src="process-page.js"></script>
+  <!-- Loading screen and cursor -->
+  <script src="site.js"></script>
+  <!-- Menu buttons and the page transition -->
+  <script src="nav-buttons.js"></script>
+</body>
+</html>

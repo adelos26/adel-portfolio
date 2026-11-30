@@ -509,6 +509,26 @@
   --space-page-sides: calc(40 * var(--unit));
   --space-name-links: calc(20 * var(--unit));  /* between the name and the links */
   --eyes-offset: calc(6 * var(--unit));        /* moves the eyes a little lower */
+
+  /* ----- Process page (process.html, 30.11.2026): how the site grew, one entry per big change ----- */
+  /* In home units, so they follow the same desktop / tablet / phone frames as the other pages */
+  --process-top: calc(170 * var(--home-unit));          /* the same top space as the Archive */
+  --process-intro-width: calc(820 * var(--home-unit));  /* the short text under the title */
+  --process-intro-gap: calc(96 * var(--home-unit));     /* from the intro down to the first entry */
+  --process-entry-gap: calc(112 * var(--home-unit));    /* between one entry and the next */
+  --process-entry-padding: calc(32 * var(--home-unit)); /* from the entry's line to its date and title */
+  --process-date-width: calc(260 * var(--home-unit));   /* the date's column on a computer */
+  --process-column-gap: calc(48 * var(--home-unit));    /* between the date and the rest */
+  --process-text-width: calc(780 * var(--home-unit));   /* the entry's text, so lines stay easy to read */
+  --process-text-gap: calc(16 * var(--home-unit));      /* between the title and the text */
+  --process-gallery-top: calc(32 * var(--home-unit));   /* from the text down to the pictures */
+  --process-gallery-gap: calc(24 * var(--home-unit));   /* between pictures */
+  --process-phone-shot: calc(240 * var(--home-unit));   /* a picture of the site on a phone */
+  --process-caption-gap: calc(10 * var(--home-unit));   /* from a picture to its caption */
+  --size-process-title: calc(48 * var(--home-unit));    /* an entry's title, in Bricolage */
+  --process-rise: 40px;                                 /* how far an entry rises while it appears */
+  --color-process-date: var(--color-section-title);     /* pink, like the section titles */
+  --color-process-caption: rgba(254, 255, 222, 0.6);    /* cream, a little softer */
 }
 
 /* =========================================
@@ -4159,4 +4179,139 @@ html.is-arriving::before {
   .hi-text-phone .word { display: inline-block; white-space: nowrap; }
   .hi-text-phone .ch { display: inline-block; white-space: pre; transition: color var(--speed-small) var(--ease-main); }
   .hi-text-phone .ch.is-lit { color: var(--letter-color); animation: letter-hop var(--speed-letter-hop) var(--ease-letter-wave); }
+}
+
+/* =========================================
+   Process page (process.html, 30.11.2026): how the site grew, from the coming-soon page to today.
+   Each entry: a date, a title, a short text and pictures of the site as it looked that day.
+   On a computer the date sits in its own column on the left; on a tablet and a phone it sits above the title.
+   ========================================= */
+.process-main {
+  padding: var(--process-top) var(--project-side) var(--project-bottom);
+}
+.process-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--size-project-title);
+  font-weight: 800; /* ExtraBold, like the project names */
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  color: var(--color-cream);
+}
+.process-intro {
+  max-width: var(--process-intro-width);
+  margin: var(--process-text-gap) 0 var(--process-intro-gap);
+  color: var(--color-cream);
+}
+
+/* The list of entries: no bullets, a thin line above each entry */
+.process-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--process-entry-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.process-entry {
+  display: grid;
+  grid-template-columns: var(--process-date-width) 1fr;
+  column-gap: var(--process-column-gap);
+  padding-top: var(--process-entry-padding);
+  border-top: 1px solid var(--color-details-line);
+}
+
+/* The date: small, bold and pink, like the section titles */
+.process-date {
+  font-size: var(--size-section-title);
+  font-weight: var(--weight-section-title);
+  color: var(--color-process-date);
+}
+
+.process-entry-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--size-process-title);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-cream);
+}
+.process-text {
+  max-width: var(--process-text-width);
+  margin-top: var(--process-text-gap);
+  color: var(--color-cream);
+}
+
+/* The pictures: two side by side. With three, the first one is wide and the other two sit under it.
+   A picture of the site on a phone is narrow, so it gets a narrow column of its own. */
+.process-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--process-gallery-gap);
+  align-items: start;
+  margin-top: var(--process-gallery-top);
+}
+.process-gallery.is-single { grid-template-columns: 1fr; }
+.process-gallery.has-phone { grid-template-columns: 1fr var(--process-phone-shot); }
+.process-gallery:has(> :nth-child(3)) > :first-child { grid-column: 1 / -1; }
+
+.process-shot { margin: 0; }
+.process-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--project-film-corner);
+  border: 1px solid var(--color-details-line); /* so a black screenshot doesn't melt into the black page */
+  background-color: var(--color-scrollbar);
+}
+.process-shot figcaption {
+  margin-top: var(--process-caption-gap);
+  font-size: var(--size-project-small);
+  font-weight: 300;
+  color: var(--color-process-caption);
+}
+
+/* Appearing on scroll (process-page.js adds .is-visible when an entry comes onto the screen):
+   it rises and fades in, the date and title first, then the text, then the pictures */
+.process-entry.will-reveal > * {
+  opacity: 0;
+  translate: 0 var(--process-rise);
+  transition:
+    opacity var(--speed-reveal) var(--ease-main),
+    translate var(--speed-large) var(--ease-main);
+}
+.process-entry.will-reveal > :nth-child(2) { transition-delay: var(--reveal-step); }
+.process-entry.is-visible > * { opacity: 1; translate: 0 0; }
+
+/* Tablet and phone: the date above the title, one column */
+@media (max-width: 900px) {
+  .process-entry {
+    grid-template-columns: 1fr;
+    row-gap: var(--process-text-gap);
+  }
+}
+
+/* Phone: smaller titles, and the pictures one under the other (a phone picture stays narrow, in the middle) */
+@media (max-width: 600px) {
+  :root {
+    --process-top: calc(100 * var(--home-unit));   /* like the Archive on a phone */
+    --process-intro-gap: calc(56 * var(--home-unit));
+    --process-entry-gap: calc(64 * var(--home-unit));
+    --process-entry-padding: calc(20 * var(--home-unit));
+    --process-text-gap: calc(10 * var(--home-unit));
+    --process-gallery-top: calc(20 * var(--home-unit));
+    --process-gallery-gap: calc(20 * var(--home-unit));
+    --process-phone-shot: calc(200 * var(--home-unit));
+    --size-process-title: calc(26 * var(--home-unit));
+  }
+  .process-intro,
+  .process-text { font-size: var(--size-body-phone); line-height: var(--body-line-phone); }
+  .process-gallery,
+  .process-gallery.has-phone { grid-template-columns: 1fr; }
+  .process-shot.is-phone { width: var(--process-phone-shot); justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-entry.will-reveal > * { opacity: 1; translate: 0 0; transition: none; }
 }
