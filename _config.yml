@@ -1,0 +1,7 @@
+# GitHub Pages builds the site from main. Files listed here stay in the repository
+# but are NOT published to the live site.
+# The process page (30.11.2026) is kept out of the live site for now.
+exclude:
+  - process.html
+  - process-page.js
+  - images/process/
